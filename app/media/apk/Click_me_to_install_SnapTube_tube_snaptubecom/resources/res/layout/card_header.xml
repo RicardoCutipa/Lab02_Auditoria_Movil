@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/card_standard_spacing">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="35dp" android:layout_marginLeft="@dimen/card_standard_spacing" android:layout_marginStart="@dimen/card_standard_spacing">
+        <ImageView android:id="@+id/icon" android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_channel_list_white" android:scaleType="centerCrop" android:adjustViewBounds="true"/>
+        <TextView android:textSize="14dp" android:textColor="@color/text_secondary_color" android:ellipsize="end" android:id="@+id/name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:lines="1" android:layout_weight="1" android:layout_marginStart="5dp"/>
+        <TextView android:textSize="12dp" android:textColor="@color/text_secondary_color" android:gravity="center_vertical" android:id="@+id/lucky_shot" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginRight="-4dp" android:text="@string/lucky_shot" android:layout_marginEnd="-4dp"/>
+        <ImageButton android:id="@+id/lucky_shot_loading" android:background="@android:color/transparent" android:padding="5dp" android:layout_width="36dp" android:layout_height="36dp" android:scaleType="centerCrop" app:srcCompat="@drawable/ic_lucky_shot"/>
+    </LinearLayout>
+    <View android:id="@+id/split_line" android:background="@color/background_border_color" android:layout_width="match_parent" android:layout_height="1dp"/>
+</LinearLayout>

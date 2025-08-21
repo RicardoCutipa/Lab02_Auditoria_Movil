@@ -1,0 +1,232 @@
+package com.mbridge.msdk.interstitialvideo.out;
+
+import android.content.Context;
+import android.text.TextUtils;
+import com.mbridge.msdk.c.h;
+import com.mbridge.msdk.foundation.controller.c;
+import com.mbridge.msdk.foundation.tools.ab;
+import com.mbridge.msdk.foundation.tools.ad;
+import com.mbridge.msdk.foundation.tools.ai;
+import com.mbridge.msdk.newreward.b.d;
+import com.mbridge.msdk.newreward.function.common.MBridgeGlobalCommon;
+import com.mbridge.msdk.newreward.function.common.MBridgeRefactor;
+import com.mbridge.msdk.reward.b.a;
+/* loaded from: classes3.dex */
+public class MBInterstitialVideoHandler {
+    private a a;
+    private String b;
+    private d c;
+    private boolean d = false;
+
+    public MBInterstitialVideoHandler(Context context, String str, String str2) {
+        if (c.m().c() == null && context != null) {
+            c.m().b(context);
+        }
+        String e = ai.e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            ai.b(str2, e);
+        }
+        a(str, str2);
+    }
+
+    private void a(String str, String str2) {
+        boolean isAvailable = MBridgeRefactor.getInstance().isAvailable(MBridgeRefactor.REFACTOR_SWITCH_REWARD_VIDEO);
+        this.d = isAvailable;
+        if (isAvailable) {
+            b(str, str2);
+            return;
+        }
+        this.b = str2;
+        try {
+            if (this.a == null) {
+                a aVar = new a();
+                this.a = aVar;
+                aVar.a(true);
+            }
+            this.a.b(str, str2);
+            h.a().e(str2);
+        } catch (Throwable th) {
+            ad.a("MBRewardVideoHandler", th.getMessage(), th);
+        }
+    }
+
+    private void b(String str, String str2) {
+        this.b = str2;
+        if (this.c == null) {
+            if (TextUtils.isEmpty(str)) {
+                str = "";
+            }
+            if (TextUtils.isEmpty(str2)) {
+                str2 = "";
+            }
+            this.c = new d(287, str, str2, false);
+        }
+    }
+
+    public void clearVideoCache() {
+        if (this.d) {
+            return;
+        }
+        try {
+            if (this.a != null) {
+                ab.b();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public String getCreativeIdWithUnitId() {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar == null) {
+                return "";
+            }
+            return dVar.d();
+        }
+        a aVar = this.a;
+        if (aVar == null) {
+            return "";
+        }
+        return aVar.d();
+    }
+
+    public String getRequestId() {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar == null) {
+                return "";
+            }
+            return dVar.c();
+        }
+        a aVar = this.a;
+        if (aVar == null) {
+            return "";
+        }
+        return aVar.a();
+    }
+
+    public boolean isReady() {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar == null) {
+                return false;
+            }
+            return dVar.b();
+        }
+        a aVar = this.a;
+        if (aVar == null) {
+            return false;
+        }
+        return aVar.d(true);
+    }
+
+    public void load() {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar != null) {
+                dVar.a(true, "");
+            }
+        } else if (this.a != null) {
+            this.a.a(true, com.mbridge.msdk.foundation.same.report.d.c.a().a(0, 287, this.b, true, 2));
+        }
+    }
+
+    public void loadFormSelfFilling() {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar != null) {
+                dVar.a(false, "");
+            }
+        } else if (this.a != null) {
+            this.a.a(false, com.mbridge.msdk.foundation.same.report.d.c.a().a(0, 287, this.b, true, 1));
+        }
+    }
+
+    public void playVideoMute(int i) {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar != null) {
+                dVar.a(i);
+                return;
+            }
+            return;
+        }
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.a(i);
+        }
+    }
+
+    public void setAlertDialogText(String str, String str2, String str3, String str4) {
+        if (this.d) {
+            MBridgeGlobalCommon.setAlertDialogText(this.b, str, str2, str3, str4);
+            return;
+        }
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.a(str, str2, str3, str4);
+        }
+    }
+
+    public void setIVRewardEnable(int i, int i2) {
+        a aVar;
+        if (this.d || (aVar = this.a) == null) {
+            return;
+        }
+        aVar.a(i, com.mbridge.msdk.foundation.same.a.J, i2);
+    }
+
+    public void setInterstitialVideoListener(InterstitialVideoListener interstitialVideoListener) {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar != null) {
+                dVar.a(new InterstitialVideoListenerWrapper(interstitialVideoListener));
+                return;
+            }
+            return;
+        }
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.a(new com.mbridge.msdk.interstitialvideo.a.a(interstitialVideoListener, this.b, false));
+        }
+    }
+
+    public void setRewardVideoListener(InterstitialVideoListener interstitialVideoListener) {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar != null) {
+                dVar.a(new InterstitialVideoListenerWrapper(interstitialVideoListener));
+                return;
+            }
+            return;
+        }
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.a(new com.mbridge.msdk.interstitialvideo.a.a(interstitialVideoListener, this.b, false));
+        }
+    }
+
+    public void show() {
+        if (this.d) {
+            d dVar = this.c;
+            if (dVar != null) {
+                dVar.a("");
+            }
+        } else if (this.a != null) {
+            this.a.a((String) null, (String) null, (String) null, com.mbridge.msdk.foundation.same.report.d.c.a().a(0, 287, this.b, false, -1));
+        }
+    }
+
+    public void setIVRewardEnable(int i, double d) {
+        a aVar;
+        if (this.d || (aVar = this.a) == null) {
+            return;
+        }
+        aVar.a(i, com.mbridge.msdk.foundation.same.a.I, (int) (d * 100.0d));
+    }
+
+    public MBInterstitialVideoHandler(String str, String str2) {
+        a(str, str2);
+    }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/notification_bg" android:layout_width="match_parent" android:layout_height="105dp">
+    <ImageView android:id="@+id/iv_music_img" android:layout_width="105dp" android:layout_height="105dp" android:src="@drawable/image_default_musicplayer" android:scaleType="centerCrop" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:layout_alignParentStart="true"/>
+    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_launcher" android:scaleType="fitXY" android:layout_alignRight="@+id/iv_music_img" android:layout_alignBottom="@+id/iv_music_img" android:layout_alignEnd="@+id/iv_music_img"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/ll_music_playing_info" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="12dp" android:layout_marginTop="12dp" android:layout_marginRight="12dp" android:layout_toLeftOf="@+id/iv_close" android:layout_toRightOf="@+id/iv_music_img" android:layout_above="@+id/rlyt_ntool" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_toStartOf="@+id/iv_close" android:layout_toEndOf="@+id/iv_music_img">
+        <TextView android:textSize="14sp" android:textColor="#343434" android:ellipsize="marquee" android:id="@+id/tv_music_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Music Name" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever"/>
+        <TextView android:textSize="12sp" android:textColor="#999999" android:ellipsize="marquee" android:id="@+id/tv_artist_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Artist Name" android:singleLine="true" android:marqueeRepeatLimit="marquee_forever"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/iv_close" android:layout_width="25dp" android:layout_height="25dp" android:layout_margin="5dp" android:src="@drawable/music_player_nclose_selector" android:layout_alignParentRight="true" android:layout_alignParentEnd="true"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/rlyt_ntool" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="13dp" android:layout_toRightOf="@+id/iv_music_img" android:layout_alignParentBottom="true" android:layout_marginStart="13dp" android:layout_toEndOf="@+id/iv_music_img">
+        <TextView android:id="@+id/tv_line" android:background="#f3f3f3" android:layout_width="match_parent" android:layout_height="1dp"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="9dp" android:layout_marginBottom="9dp">
+            <ImageView android:id="@+id/iv_backward" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginRight="30dp" android:src="@drawable/music_player_nbackward_selector" android:layout_marginEnd="30dp"/>
+            <ImageView android:id="@+id/iv_play" android:layout_width="30dp" android:layout_height="30dp" android:layout_marginRight="30dp" android:src="@drawable/music_player_nplay_selector" android:layout_marginEnd="30dp"/>
+            <ImageView android:id="@+id/iv_forward" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/music_player_nforward_selector"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

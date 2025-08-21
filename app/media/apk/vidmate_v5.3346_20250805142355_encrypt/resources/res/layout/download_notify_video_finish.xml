@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/white" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <FrameLayout android:id="@+id/fly_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="6dp" android:layout_marginBottom="4dp" android:layout_centerVertical="true" android:layout_marginStart="16dp">
+        <ImageView android:id="@+id/content_view_image" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/aaaa_launcher" android:scaleType="centerCrop"/>
+        <ImageView android:layout_gravity="bottom|right" android:id="@+id/iv_tag" android:background="@drawable/aaaa_notification_push" android:layout_width="15dp" android:layout_height="15dp"/>
+        <ImageView android:id="@+id/bottom_cover_layer" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/bottom_cover_layer"/>
+    </FrameLayout>
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" android:layout_toRightOf="@+id/fly_icon" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_toEndOf="@+id/fly_icon">
+        <TextView android:textSize="12sp" android:textColor="@color/tv_color3" android:id="@+id/notifytime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:singleLine="true" android:layout_alignTop="@+id/notifytime" android:layout_alignBottom="@+id/notifyName" android:layout_alignParentRight="true" android:layout_marginStart="16dp" android:layout_alignParentEnd="true"/>
+        <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/notification_title" android:id="@+id/notifyName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_toLeftOf="@+id/notifytime" android:layout_alignParentLeft="true" android:layout_alignParentStart="true" style="@style/NotificationTitle"/>
+        <ImageView android:id="@+id/img_download_icon" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginTop="3dp" android:layout_marginRight="@dimen/dp_4" android:src="@drawable/download_finish_icon" android:layout_below="@+id/notifyName" android:layout_marginEnd="@dimen/dp_4"/>
+        <TextView android:textSize="12sp" android:textColor="@color/tv_color2" android:ellipsize="end" android:id="@+id/notifycontent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:maxLines="1" android:singleLine="true" android:layout_toRightOf="@+id/img_download_icon" android:layout_below="@+id/notifyName"/>
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:paddingTop="6dp" android:paddingBottom="6dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="68dp">
+    <ImageView android:layout_gravity="center" android:id="@+id/iv_cover" android:layout_width="25dp" android:layout_height="25dp" style="@style/CardCover.Small"/>
+    <TextView android:textSize="9dp" android:textColor="@color/content_weak" android:layout_gravity="center" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp"/>
+</LinearLayout>

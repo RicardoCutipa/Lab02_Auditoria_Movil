@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 படம்</item>
+        <item quantity="other">%d படங்கள்</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 காணொளி</item>
+        <item quantity="other">%d காணொளிகள்</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">1 அலுவலை பதிவிறக்குகிறது…</item>
+        <item quantity="other">%d அலுவல்களை பதிவிறக்குகிறது…</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d புதிய அறிவிப்பு</item>
+        <item quantity="other">%d புதிய அறிவிப்புகள்</item>
+    </plurals>
+</resources>

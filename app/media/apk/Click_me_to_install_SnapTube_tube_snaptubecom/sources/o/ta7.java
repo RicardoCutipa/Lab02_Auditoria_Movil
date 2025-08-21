@@ -1,0 +1,45 @@
+package o;
+
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+/* loaded from: classes3.dex */
+public class ta7 implements Application.ActivityLifecycleCallbacks {
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(@NotNull Activity activity, @Nullable Bundle bundle) {
+        cr3.f(activity, "activity");
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityDestroyed(@NotNull Activity activity) {
+        cr3.f(activity, "activity");
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPaused(@NotNull Activity activity) {
+        cr3.f(activity, "activity");
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityResumed(@NotNull Activity activity) {
+        cr3.f(activity, "activity");
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivitySaveInstanceState(@NotNull Activity activity, @NotNull Bundle bundle) {
+        cr3.f(activity, "activity");
+        cr3.f(bundle, "outState");
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStarted(Activity activity) {
+        cr3.f(activity, "activity");
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStopped(@NotNull Activity activity) {
+        cr3.f(activity, "activity");
+    }
+}

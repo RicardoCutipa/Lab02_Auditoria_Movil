@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="end" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <include layout="@layout/ad_remove_button_new"/>
+    <androidx.cardview.widget.CardView android:layout_width="wrap_content" android:layout_height="wrap_content" app:cardBackgroundColor="@color/transparent_black_70_percent" app:cardCornerRadius="4dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="8dp">
+            <com.snaptube.ads.nativead.AdImageView android:id="@+id/nativeAdIcon" android:layout_width="52dp" android:layout_height="52dp" style="@style/ad_card_icon"/>
+            <com.snaptube.ads.nativead.AdTextView android:textSize="12sp" android:textColor="@color/white" android:layout_gravity="center_vertical" android:id="@+id/nativeAdTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:maxWidth="80dp" android:maxLines="2" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" style="@style/ad_card_youtube_title1"/>
+            <com.snaptube.ads.nativead.AdTextView android:textSize="12sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_vertical" android:id="@+id/nativeAdCallToAction" android:background="@drawable/ad_yt_btn_blue_round_solid_selector" android:paddingLeft="16dp" android:paddingTop="8dp" android:paddingRight="16dp" android:paddingBottom="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="100dp" android:maxLines="1" android:paddingStart="16dp" android:paddingEnd="16dp"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

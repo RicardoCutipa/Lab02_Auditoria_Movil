@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/divider_line" android:background="@color/v5_divider_color" android:layout_width="match_parent" android:layout_height="1dp"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="1dp" android:layout_marginBottom="16dp"/>
+    <ViewStub android:id="@+id/empty_stubview" android:layout="@layout/no_data_tips_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

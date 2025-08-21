@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/edittext_rounded_background" android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="@dimen/middle_margin" android:layout_marginBottom="@dimen/middle_margin">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" app:srcCompat="@drawable/ic_search" app:tint="@color/content_weak"/>
+        <TextView android:textSize="14sp" android:textColor="@color/text_primary_color" android:textColorHint="@color/v5_text_tertiary_color" android:ellipsize="end" android:gravity="center_vertical" android:id="@+id/search_view_text" android:paddingLeft="@dimen/middle_margin" android:paddingRight="12dp" android:layout_width="match_parent" android:layout_height="32dp" android:hint="@string/search_to_download" android:singleLine="true" android:drawablePadding="@dimen/xsmall_margin" android:paddingStart="@dimen/middle_margin" android:paddingEnd="12dp"/>
+    </LinearLayout>
+</FrameLayout>

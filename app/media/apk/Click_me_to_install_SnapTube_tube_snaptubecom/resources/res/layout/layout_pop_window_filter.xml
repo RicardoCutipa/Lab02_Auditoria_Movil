@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/shape_action_bar_search_bg" android:paddingTop="4dp" android:paddingBottom="4dp" android:layout_width="@dimen/filter_window_width" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:elevation="2dp">
+        <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_music_only" android:layout_width="match_parent" android:layout_height="48dp">
+            <androidx.appcompat.widget.AppCompatImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="16dp" app:srcCompat="@drawable/ic_music" app:tint="@color/content_main"/>
+            <TextView android:textColor="@color/selector_files_filter_text" android:id="@+id/tv_music_only" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_music" android:layout_marginStart="16dp"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_video_only" android:layout_width="match_parent" android:layout_height="48dp">
+            <androidx.appcompat.widget.AppCompatImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="16dp" app:srcCompat="@drawable/ic_youtube" app:tint="@color/content_main"/>
+            <TextView android:textColor="@color/selector_files_filter_text" android:id="@+id/tv_video_only" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_video" android:layout_marginStart="16dp"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_picture_only" android:layout_width="match_parent" android:layout_height="48dp">
+            <androidx.appcompat.widget.AppCompatImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="16dp" app:srcCompat="@drawable/ic_image" app:tint="@color/content_main"/>
+            <TextView android:textColor="@color/selector_files_filter_text" android:id="@+id/tv_picture_only" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_picture_more" android:layout_marginStart="16dp"/>
+        </LinearLayout>
+        <View android:id="@+id/divider_pic" android:background="@color/gray_weak" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"/>
+        <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_cancel" android:layout_width="match_parent" android:layout_height="48dp">
+            <androidx.appcompat.widget.AppCompatImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="16dp" app:srcCompat="@drawable/ic_close_small" app:tint="@color/content_main"/>
+            <TextView android:textColor="@color/selector_files_filter_text" android:id="@+id/tv_cancel_filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/filter_cancel" android:layout_marginStart="16dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

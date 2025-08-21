@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@drawable/dialog_item_background_selector" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/icon" android:layout_width="25dp" android:layout_height="25dp" android:layout_marginLeft="15dp" android:layout_marginTop="10dp" android:layout_marginRight="10dp" android:layout_marginBottom="10dp" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:layout_marginStart="15dp" android:layout_marginEnd="10dp" android:layout_alignParentStart="true" app:srcCompat="@drawable/ic_storage_sd_card"/>
+    <TextView android:textSize="16sp" android:textColor="@color/text_secondary_color" android:ellipsize="end" android:id="@+id/content_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SD Card(10.23G/5.0G)" android:singleLine="true" android:layout_toRightOf="@+id/icon" android:layout_centerVertical="true" android:layout_toEndOf="@+id/icon"/>
+</RelativeLayout>

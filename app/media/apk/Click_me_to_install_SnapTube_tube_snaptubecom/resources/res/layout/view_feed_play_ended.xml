@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bg_layer" android:scaleType="centerCrop"/>
+    <ImageView android:layout_gravity="center" android:id="@+id/refresh_btn" android:background="?attr/selectableItemBackground" android:layout_width="60dp" android:layout_height="60dp" app:srcCompat="@drawable/btn_video_refresh"/>
+    <ImageView android:layout_width="match_parent" android:layout_height="90dp" android:src="@drawable/shape_black_cover"/>
+    <TextView android:textSize="16dp" android:textColor="@color/text_primary_overlay_color" android:ellipsize="end" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="8dp" android:layout_marginRight="10dp" android:maxLines="2"/>
+</FrameLayout>

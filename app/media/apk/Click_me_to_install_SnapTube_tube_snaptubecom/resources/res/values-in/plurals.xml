@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="other">%d gambar</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="other">Mengunduh %d tugas...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d notifikasi baru</item>
+        <item quantity="other">%d notifikasi baru</item>
+    </plurals>
+</resources>

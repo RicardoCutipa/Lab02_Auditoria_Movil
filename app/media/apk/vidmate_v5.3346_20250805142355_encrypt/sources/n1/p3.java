@@ -1,0 +1,30 @@
+package n1;
+
+import java.io.IOException;
+/* compiled from: com.google.android.gms:play-services-measurement-base@@17.4.0 */
+/* loaded from: classes.dex */
+public class p3 extends IOException {
+
+    /* renamed from: a  reason: collision with root package name */
+    public static final /* synthetic */ int f2996a = 0;
+
+    public p3(String str) {
+        super(str);
+    }
+
+    public static p3 a() {
+        return new p3("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
+
+    public static p3 b() {
+        return new p3("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static p3 c() {
+        return new p3("Failed to parse the message.");
+    }
+
+    public static p3 d() {
+        return new p3("Protocol message had invalid UTF-8.");
+    }
+}

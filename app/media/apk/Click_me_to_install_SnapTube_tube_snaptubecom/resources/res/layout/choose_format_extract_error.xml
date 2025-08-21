@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:orientation="vertical" android:id="@+id/layout_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@+id/iv_tip_img" android:layout_width="80dp" android:layout_height="80dp" android:src="@drawable/pic_search_unavailable" app:tint="@color/gray_soft"/>
+    <androidx.appcompat.widget.AppCompatTextView android:textColor="@color/content_soft" android:id="@+id/tv_tip_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:textAlignment="center" android:layout_marginStart="32dp" android:layout_marginEnd="32dp" style="@style/body_regular"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/layout_refresh" android:background="@drawable/shape_corner_24dp_gray_weak" android:paddingTop="8dp" android:paddingBottom="8dp" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@+id/iv_refresh_icon" android:visibility="gone" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_refresh" android:layout_marginEnd="8dp" app:tint="@color/content_main"/>
+        <androidx.appcompat.widget.AppCompatTextView android:textColor="@color/content_main" android:id="@+id/tv_refresh_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/check_the_content" style="@style/body_cta_medium"/>
+    </LinearLayout>
+</LinearLayout>

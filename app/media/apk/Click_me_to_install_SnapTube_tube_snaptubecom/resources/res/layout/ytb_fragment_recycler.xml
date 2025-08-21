@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/content" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.snaptube.premium.base.ui.StSwipeRefreshLayout android:id="@+id/swipe_refresh_layout" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.recyclerview.widget.RecyclerView android:scrollbarSize="2dp" android:scrollbarThumbVertical="@color/background_accent_color" android:id="@android:id/list" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="scroll"/>
+        </com.snaptube.premium.base.ui.StSwipeRefreshLayout>
+        <ProgressBar android:layout_gravity="center_horizontal" android:id="@+id/first_loading" android:visibility="gone" android:layout_marginTop="32dp" android:indeterminate="true" style="@style/progress_circle"/>
+    </FrameLayout>
+    <ViewStub android:id="@+id/list_no_network_tips_view" android:inflatedId="@+id/list_no_network_tips_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ViewStub android:id="@+id/no_data_tips_view" android:inflatedId="@+id/no_data_tips_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

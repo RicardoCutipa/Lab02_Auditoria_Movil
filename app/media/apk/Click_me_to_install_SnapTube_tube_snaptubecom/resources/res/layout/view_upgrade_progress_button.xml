@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/fl_container" android:layout_width="match_parent" android:layout_height="44dp">
+    <ProgressBar android:id="@+id/pb_bar" android:layout_width="match_parent" android:layout_height="match_parent" android:progress="100" style="@style/update_progress_horizontal"/>
+    <View android:id="@+id/mask_view" android:layout_width="match_parent" android:layout_height="match_parent" style="@style/ContainedButton.large.accent"/>
+    <TextView android:textAppearance="@style/body_cta_medium" android:textColor="@color/text_primary_color_day" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_upgrade" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/update" android:drawablePadding="8dp"/>
+</FrameLayout>

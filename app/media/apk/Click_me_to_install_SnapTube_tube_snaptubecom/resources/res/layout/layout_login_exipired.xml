@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:background="@drawable/pic_youtube" android:layout_width="80dp" android:layout_height="80dp"/>
+    <TextView android:textAppearance="@style/body_regular" android:textColor="@color/content_weak" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="32dp" android:layout_marginTop="16dp" android:layout_marginRight="32dp" android:layout_marginBottom="16dp" android:text="@string/sign_in_expired_tip"/>
+    <androidx.appcompat.widget.AppCompatTextView android:textAppearance="@style/body_cta_medium" android:textColor="@color/content_main" android:gravity="center" android:id="@+id/btn_login" android:background="@drawable/shape_corner_24dp_gray_weak" android:paddingLeft="20dp" android:paddingRight="20dp" android:layout_width="wrap_content" android:layout_height="36dp" android:text="@string/youtube_sign_in"/>
+</LinearLayout>

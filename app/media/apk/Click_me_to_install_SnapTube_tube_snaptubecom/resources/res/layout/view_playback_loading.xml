@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <ProgressBar android:layout_gravity="center" android:id="@+id/loading_progress_bar" android:visibility="gone" android:layout_width="60dp" android:layout_height="60dp" android:indeterminateDrawable="@drawable/progressbar_circle"/>
+</merge>

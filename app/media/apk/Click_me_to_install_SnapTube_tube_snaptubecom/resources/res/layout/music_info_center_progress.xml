@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingBottom="10dp" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false">
+        <TextView android:textSize="16sp" android:textColor="@color/text_primary_overlay_color" android:id="@+id/title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="18dp" android:singleLine="true" android:shadowColor="@android:color/black" android:shadowRadius="20"/>
+        <include android:layout_gravity="center" android:id="@+id/loading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="12dp" layout="@layout/p4_cycle_loading"/>
+    </LinearLayout>
+</FrameLayout>

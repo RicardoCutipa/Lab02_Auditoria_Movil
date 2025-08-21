@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:id="@+id/cover_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bg_layer" android:scaleType="centerCrop"/>
+        <ImageView android:layout_width="match_parent" android:layout_height="90dp" android:src="@drawable/shape_black_cover"/>
+        <ImageView android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="48dp" android:src="@drawable/shape_black_cover" android:rotation="180"/>
+        <ImageView android:id="@+id/play_btn" style="@style/BigVideoCoverPlayImageView"/>
+        <include android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="56dp" layout="@layout/view_mark_video"/>
+        <LinearLayout android:layout_gravity="bottom" android:padding="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="12sp" android:textColor="@color/text_primary_overlay_color" android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <Space android:layout_width="4dp" android:layout_height="wrap_content"/>
+            <TextView android:textSize="13sp" android:textColor="@color/text_primary_overlay_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/views"/>
+            <Space android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <TextView android:textSize="12sp" android:id="@+id/duration" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="0dp" style="@style/card_video_duration"/>
+        </LinearLayout>
+        <TextView android:textSize="16dp" android:textColor="@color/text_primary_overlay_color" android:ellipsize="end" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginTop="8dp" android:layout_marginRight="8dp" android:maxLines="2"/>
+        <TextView android:textSize="12sp" android:textColor="@color/text_primary_overlay_color" android:ellipsize="end" android:id="@+id/video_meta" android:background="@color/background_mask_color" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginTop="60dp" android:layout_marginRight="8dp" android:maxLines="8"/>
+    </com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout>
+    <include layout="@layout/view_video_bottom"/>
+</LinearLayout>

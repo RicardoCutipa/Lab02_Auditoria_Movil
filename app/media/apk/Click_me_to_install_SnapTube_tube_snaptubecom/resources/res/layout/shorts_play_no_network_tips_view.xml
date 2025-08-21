@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.wandoujia.base.view.CommonErrorView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_horizontal" android:orientation="vertical" android:tag="@string/tag_no_net_tips_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:id="@+id/vpn_ad_container" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0"/>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toTopOf="@+id/vpn_ad_container" app:layout_constraintTop_toTopOf="0" app:layout_constraintVertical_bias="0.45">
+            <ImageView android:id="@+id/iv_error" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="centerCrop" android:adjustViewBounds="true"/>
+            <TextView android:textSize="14sp" android:textColor="@color/lib_gray60" android:gravity="center" android:id="@+id/tv_error_tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/network_check_tips2" android:layout_marginStart="50dp" android:layout_marginEnd="50dp" style="@style/body_regular"/>
+            <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/lib_gray100" android:gravity="center" android:id="@+id/tv_retry" android:background="@drawable/shape_corner_24dp_gray_weak_dark" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/Retry" android:drawablePadding="8dp" android:drawableStart="@drawable/ic_refresh" android:paddingStart="16dp" android:paddingEnd="16dp" style="@style/body_cta_medium"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.wandoujia.base.view.CommonErrorView>

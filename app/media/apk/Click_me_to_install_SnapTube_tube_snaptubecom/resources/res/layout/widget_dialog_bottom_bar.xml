@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/DialogButtonBarLinearLayout">
+    <Button android:id="@+id/cancel" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/default_dialog_button_height" android:maxWidth="200dp" style="@style/DialogButton.Negative"/>
+    <Button android:id="@+id/neutral" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/default_dialog_button_height" style="@style/DialogButton.Negative"/>
+    <Button android:id="@+id/ok" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/default_dialog_button_height" android:text="@android:string/ok" style="@style/DialogButton.Positive"/>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="48dp">
+    <View android:layout_gravity="center_vertical" android:background="@drawable/shape_corner_4dp_gray_weak" android:layout_width="95dp" android:layout_height="16dp" android:layout_marginStart="16dp"/>
+</FrameLayout>

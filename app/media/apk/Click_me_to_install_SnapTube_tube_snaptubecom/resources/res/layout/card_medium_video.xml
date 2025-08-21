@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:background="@drawable/selector_multi_select_item" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:padding="10dp" android:layout_width="match_parent" android:layout_height="100dp">
+        <FrameLayout android:layout_width="164dp" android:layout_height="80dp">
+            <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="@null"/>
+            <TextView android:layout_gravity="end|bottom" android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/card_video_duration"/>
+            <ImageView android:id="@+id/iv_invalid" android:background="@color/checked_flag_background" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_invalid" android:scaleType="centerInside"/>
+            <ImageView android:id="@+id/checked_flag" android:background="@color/checked_flag_background" android:padding="10dp" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerInside" app:srcCompat="@drawable/ic_checked_with_red_background"/>
+            <ProgressBar android:layout_gravity="bottom" android:id="@+id/progress_bar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="2dp" android:max="100" android:progressDrawable="@drawable/progress_horizontal_tiny_playback" style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:layout_marginRight="14dp" android:layout_marginStart="10dp" android:layout_marginEnd="14dp">
+            <TextView android:textSize="14dp" android:textColor="@color/selector_text_enable" android:ellipsize="end" android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2"/>
+            <Space android:layout_width="match_parent" android:layout_height="4dp"/>
+            <TextView android:textSize="12dp" android:textColor="@color/text_secondary_color" android:ellipsize="end" android:id="@+id/name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1"/>
+            <Space android:layout_width="match_parent" android:layout_height="6dp"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="12dp" android:textColor="@color/text_secondary_color" android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:textSize="12dp" android:textColor="@color/text_secondary_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="@string/views" android:layout_marginStart="4dp"/>
+                <Space android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="end|bottom" android:id="@+id/more" android:padding="10dp" android:layout_width="44dp" android:layout_height="44dp" android:contentDescription="@null" app:srcCompat="@drawable/ic_more_vertical" app:tint="@color/content_main"/>
+</FrameLayout>

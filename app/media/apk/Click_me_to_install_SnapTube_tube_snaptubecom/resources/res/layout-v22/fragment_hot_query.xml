@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/status_bar_view" android:layout_width="match_parent" android:layout_height="0dp"/>
+    <com.snaptube.premium.search.ActionBarSearchNewView android:id="@+id/search_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?attr/actionBarSize"/>
+    <ViewStub android:id="@+id/clipboard_prompt_stub" android:layout="@layout/clipboard_prompt" android:inflatedId="@+id/clipboard_prompt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="8dp" android:layout_marginRight="16dp" android:layout_marginHorizontal="16dp"/>
+    <include layout="@layout/components_mixed_list_fragment"/>
+</LinearLayout>

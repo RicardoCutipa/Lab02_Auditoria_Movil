@@ -1,0 +1,67 @@
+package io.intercom.android.sdk.store;
+
+import io.intercom.android.sdk.actions.Action;
+import io.intercom.android.sdk.models.BotIntro;
+import io.intercom.android.sdk.state.BotIntroState;
+import io.intercom.android.sdk.store.Store;
+import kotlin.Metadata;
+import o.cr3;
+import o.nf1;
+import org.jetbrains.annotations.NotNull;
+@Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000 \b2\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\bB\u0005¢\u0006\u0002\u0010\u0003J\u001c\u0010\u0004\u001a\u00020\u00022\n\u0010\u0005\u001a\u0006\u0012\u0002\b\u00030\u00062\u0006\u0010\u0007\u001a\u00020\u0002H\u0016¨\u0006\t"}, d2 = {"Lio/intercom/android/sdk/store/BotIntroReducer;", "Lio/intercom/android/sdk/store/Store$Reducer;", "Lio/intercom/android/sdk/state/BotIntroState;", "()V", "reduce", "action", "Lio/intercom/android/sdk/actions/Action;", "currentState", "Companion", "intercom-sdk-base_release"}, k = 1, mv = {1, 5, 1}, xi = 48)
+/* loaded from: classes5.dex */
+public final class BotIntroReducer implements Store.Reducer<BotIntroState> {
+    @NotNull
+    public static final Companion Companion = new Companion(null);
+    @NotNull
+    private static final BotIntroState initialState = new BotIntroState(null, 1, null);
+
+    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lio/intercom/android/sdk/store/BotIntroReducer$Companion;", "", "()V", "initialState", "Lio/intercom/android/sdk/state/BotIntroState;", "getInitialState", "()Lio/intercom/android/sdk/state/BotIntroState;", "intercom-sdk-base_release"}, k = 1, mv = {1, 5, 1}, xi = 48)
+    /* loaded from: classes5.dex */
+    public static final class Companion {
+        private Companion() {
+        }
+
+        @NotNull
+        public final BotIntroState getInitialState() {
+            return BotIntroReducer.initialState;
+        }
+
+        public /* synthetic */ Companion(nf1 nf1Var) {
+            this();
+        }
+    }
+
+    @Metadata(k = 3, mv = {1, 5, 1}, xi = 48)
+    /* loaded from: classes5.dex */
+    public /* synthetic */ class WhenMappings {
+        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+        static {
+            int[] iArr = new int[Action.Type.values().length];
+            iArr[Action.Type.BOT_INTRO_UPDATED.ordinal()] = 1;
+            $EnumSwitchMapping$0 = iArr;
+        }
+    }
+
+    @Override // io.intercom.android.sdk.store.Store.Reducer
+    public /* bridge */ /* synthetic */ BotIntroState reduce(Action action, BotIntroState botIntroState) {
+        return reduce2((Action<?>) action, botIntroState);
+    }
+
+    @NotNull
+    /* renamed from: reduce  reason: avoid collision after fix types in other method */
+    public BotIntroState reduce2(@NotNull Action<?> action, @NotNull BotIntroState botIntroState) {
+        cr3.f(action, "action");
+        cr3.f(botIntroState, "currentState");
+        Action.Type type = action.type();
+        if ((type == null ? -1 : WhenMappings.$EnumSwitchMapping$0[type.ordinal()]) == 1) {
+            Object value = action.value();
+            if (value == null) {
+                throw new NullPointerException("null cannot be cast to non-null type io.intercom.android.sdk.models.BotIntro");
+            }
+            botIntroState = new BotIntroState((BotIntro) value);
+        }
+        return botIntroState;
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:id="@+id/cover_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:layout_alignParentTop="true">
+        <com.snaptube.mixed_list.carouselview.ViewPagerBanner android:id="@+id/banner_group" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout>
+    <include android:id="@+id/ad_label_and_remove" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginTop="16dp" android:layout_marginRight="8dp" android:layout_alignParentTop="true" android:layout_alignParentRight="true" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" layout="@layout/ad_label_and_remove_btn_new"/>
+</RelativeLayout>

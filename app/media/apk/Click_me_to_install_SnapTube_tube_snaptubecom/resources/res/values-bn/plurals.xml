@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1টি ছবি</item>
+        <item quantity="other">%dটি ছবি</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">১টি ভিডিও</item>
+        <item quantity="other">%dটি ভিডিও</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">১টি টাস্ক ডাউনলোড হচ্ছে...</item>
+        <item quantity="other">%dটি কাজ ডাউনলোড হচ্ছে...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%dটি নতুন বিজ্ঞপ্তি</item>
+        <item quantity="other">%dটি নতুন বিজ্ঞপ্তি</item>
+    </plurals>
+</resources>

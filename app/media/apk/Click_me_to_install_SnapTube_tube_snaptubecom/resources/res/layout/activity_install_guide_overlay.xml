@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="248dp" android:layout_height="wrap_content">
+    <View android:layout_gravity="bottom" android:background="@drawable/corner_round_white" android:layout_width="match_parent" android:layout_height="200dp"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/imageGpOverlay" android:layout_width="match_parent" android:layout_height="122dp" android:scaleType="centerInside"/>
+        <TextView android:textSize="18sp" android:textColor="@color/black" android:ellipsize="end" android:id="@+id/gp_overlay_install_tips" android:paddingLeft="16dp" android:paddingTop="10dp" android:paddingRight="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="4" android:paddingStart="16dp" android:paddingEnd="16dp"/>
+        <LinearLayout android:layout_gravity="end" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <Button android:textColor="@color/transparent_black_20_percent" android:id="@+id/cancel_btn" android:background="@color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="70dp" android:text="@string/cancel" android:lines="1"/>
+            <Button android:textColor="#ff6dc7f4" android:id="@+id/ok_btn" android:background="@color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="70dp" android:text="@string/ok"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

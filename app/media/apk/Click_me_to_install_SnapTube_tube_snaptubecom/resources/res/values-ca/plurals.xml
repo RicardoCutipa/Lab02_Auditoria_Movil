@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 imatge</item>
+        <item quantity="other">%d imatges</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 vídeo</item>
+        <item quantity="other">%d vídeos</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">S&amp;#39;està baixant 1 tasca...</item>
+        <item quantity="other">S&amp;#39;estan baixant %d tasques...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d notificació nova</item>
+        <item quantity="other">%d notificacions noves</item>
+    </plurals>
+</resources>

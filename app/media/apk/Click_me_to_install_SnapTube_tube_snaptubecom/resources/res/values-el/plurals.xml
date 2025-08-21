@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 εικόνα</item>
+        <item quantity="other">%d φωτογραφίες</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 βίντεο</item>
+        <item quantity="other">%d βίντεο</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">Λήψη 1 εργασίας...</item>
+        <item quantity="other">Λήψη %d εργασιών...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d νέα ειδοποίηση</item>
+        <item quantity="other">%d νέες ειδοποιήσεις</item>
+    </plurals>
+</resources>

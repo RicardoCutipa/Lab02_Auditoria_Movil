@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 larawan</item>
+        <item quantity="other">%d larawan</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">Nagda-download ng 1 gawain...</item>
+        <item quantity="other">Dina-download ang %d na gawain...</item>
+    </plurals>
+</resources>

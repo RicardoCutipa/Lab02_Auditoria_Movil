@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:card_view="http://schemas.android.com/apk/res-auto" android:id="@+id/card_view" android:background="@color/background_block_normal_color" android:layout_width="wrap_content" android:layout_height="wrap_content" card_view:cardElevation="1.5dp" card_view:cardUseCompatPadding="true">
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:id="@+id/cover_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bg_layer" android:scaleType="centerCrop"/>
+        </com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout>
+        <LinearLayout android:orientation="vertical" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14dp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7dp" android:layout_marginTop="5dp" android:lines="1" android:maxEms="10" android:layout_marginStart="7dp"/>
+            <TextView android:textSize="12dp" android:textColor="@color/text_secondary_color" android:ellipsize="end" android:id="@+id/sub_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="7dp" android:layout_marginBottom="23dp" android:lines="1" android:maxEms="10" android:layout_marginStart="7dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

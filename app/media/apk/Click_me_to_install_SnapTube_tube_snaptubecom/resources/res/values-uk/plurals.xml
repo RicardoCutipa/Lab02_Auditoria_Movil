@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 картинка</item>
+        <item quantity="other">%d фото</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 відео</item>
+        <item quantity="other">%d відео</item>
+    </plurals>
+    <plurals name="error_over_count">
+        <item quantity="one">Можливо обрати не більше %1$d файла</item>
+        <item quantity="few">Можливо обрати не більше %1$d файлів</item>
+        <item quantity="many">Можливо обрати не більше %1$d файлів</item>
+        <item quantity="other">Можливо обрати не більше %1$d файлів</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">Завантаження 1 завдання...</item>
+        <item quantity="other">Завантаження %d завдань...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d нове сповіщення</item>
+        <item quantity="few">%d нові сповіщення</item>
+        <item quantity="many">%d нових сповіщень</item>
+        <item quantity="other">%d нового сповіщення</item>
+    </plurals>
+</resources>

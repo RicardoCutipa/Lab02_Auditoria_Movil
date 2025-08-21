@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="2dp">
+    <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:id="@+id/cover_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+        <ImageView android:layout_gravity="bottom" android:layout_width="match_parent" android:layout_height="40dp" android:src="@drawable/video_info_cover" android:scaleType="fitXY"/>
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp">
+            <ImageView android:id="@+id/round_icon" android:layout_width="18dp" android:layout_height="18dp"/>
+            <TextView android:textSize="12sp" android:textColor="@color/text_primary_overlay_color" android:ellipsize="end" android:id="@+id/source_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:maxLines="1" android:layout_weight="1" android:layout_marginStart="4dp"/>
+            <androidx.appcompat.widget.AppCompatImageView android:id="@+id/love" android:layout_width="16dp" android:layout_height="16dp" android:src="@mipmap/ic_love_stateless" android:tint="@color/text_primary_overlay_color"/>
+            <TextView android:textSize="12sp" android:textColor="@color/text_primary_overlay_color" android:id="@+id/favorite_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2dp" android:layout_marginStart="2dp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_cover_not_interested" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:src="#7f000000"/>
+        <TextView android:textSize="14sp" android:textColor="@color/text_primary_overlay_color" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_not_interested" android:background="@drawable/shape_white_border_round_rectangle" android:paddingLeft="12dp" android:paddingTop="6dp" android:paddingRight="12dp" android:paddingBottom="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/not_interested"/>
+    </com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout>
+    <TextView android:textSize="12sp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:layout_gravity="bottom" android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="2"/>
+</LinearLayout>

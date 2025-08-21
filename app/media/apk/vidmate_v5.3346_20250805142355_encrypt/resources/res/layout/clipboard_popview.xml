@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <LinearLayout android:layout_gravity="end|bottom" android:orientation="vertical" android:id="@+id/layDownload" android:paddingTop="@dimen/dp_10" android:paddingBottom="30dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/btnDownload" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/browser_download_selector" android:scaleType="centerCrop"/>
+    </LinearLayout>
+</FrameLayout>

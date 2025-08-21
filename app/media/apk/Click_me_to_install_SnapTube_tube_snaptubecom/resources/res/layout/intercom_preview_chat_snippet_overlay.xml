@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_gravity="bottom|center_horizontal" android:orientation="horizontal" android:id="@+id/chathead_root" android:clipChildren="false" android:clipToPadding="false" android:layout_width="312dp" android:layout_height="wrap_content" android:paddingStart="0dp" android:paddingEnd="@dimen/intercom_chat_overlay_padding_right">
+    <FrameLayout android:id="@+id/chat_full_body" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:id="@+id/chathead_text_container" android:background="@drawable/st_intercom_chat_bubble" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp" android:layout_marginStart="36dp">
+            <TextView android:textSize="15sp" android:textColor="@color/intercom_grey_800" android:ellipsize="end" android:id="@+id/chathead_text_header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:maxLines="1" android:includeFontPadding="false"/>
+        </LinearLayout>
+        <View android:layout_gravity="bottom" android:id="@+id/chat_overlay_overflow_fade" android:background="@drawable/intercom_part_fade_bottom" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginBottom="44dp" android:alpha="0.7" android:layout_marginStart="76dp" android:layout_marginEnd="23dp"/>
+    </FrameLayout>
+    <FrameLayout android:layout_gravity="top" android:id="@+id/chat_avatar_container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/intercom_chat_head_bottom_margin">
+        <View android:layout_gravity="center" android:background="@drawable/intercom_circular_shadow" android:visibility="gone" android:layout_width="72dp" android:layout_height="80dp" android:layout_marginTop="4dp" android:alpha="0.8"/>
+        <ImageView android:id="@+id/chathead_avatar" android:layout_width="28dp" android:layout_height="28dp"/>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="48dp">
+    <ImageView android:id="@+id/iv_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" app:srcCompat="@drawable/ic_speed_percent50"/>
+    <TextView android:textSize="14sp" android:textColor="@color/text_primary_color" android:id="@+id/tv_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/video_play_speed_slow_half" android:layout_weight="1" android:layout_marginStart="16dp"/>
+    <CheckBox android:id="@+id/cb_selected" android:layout_width="24dp" android:layout_height="24dp" android:checked="false" android:button="@drawable/selector_checkable_tick_borderless" android:layout_marginEnd="12dp"/>
+</merge>

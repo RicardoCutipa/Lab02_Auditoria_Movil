@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="32dp">
+    <TextView android:layout_gravity="center_vertical" android:id="@+id/tv_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginStart="16dp" style="@style/Theme.Youtube.Text.Large"/>
+    <View android:id="@+id/divider" android:background="@color/background_border_color" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1dp"/>
+</FrameLayout>

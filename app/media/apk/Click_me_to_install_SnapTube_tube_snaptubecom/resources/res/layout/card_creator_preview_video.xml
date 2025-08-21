@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/cover" android:layout_width="130dp" android:layout_height="80dp" android:scaleType="centerCrop"/>
+        <TextView android:layout_gravity="end|bottom" android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/card_video_duration"/>
+    </FrameLayout>
+    <TextView android:textSize="14sp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:id="@+id/title" android:padding="2dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:lines="2"/>
+</LinearLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" app:startDestination="@+id/search_tab_home">
+    <fragment android:label="HotQueryFragment" android:name="com.snaptube.premium.search.HotQueryFragment" android:id="@+id/search_hot_query"/>
+    <fragment android:label="MixedSearchResultFragment" android:name="com.snaptube.premium.search.MixedSearchResultFragment" android:id="@+id/search_mixed_result"/>
+    <fragment android:name="com.snaptube.premium.home.SearchTabHomeFragment" android:id="@+id/search_tab_home">
+        <action android:id="@+id/action_search_tab_home_to_search_hot_query" app:destination="@+id/search_hot_query"/>
+    </fragment>
+    <fragment android:label="YtbUserFragment" android:name="com.snaptube.premium.fragment.youtube.YtbUserFragment" android:id="@+id/search_ytb_user"/>
+    <fragment android:label="VideoPlaybackFragment" android:name="com.snaptube.premium.playback.detail.VideoPlaybackFragment" android:id="@+id/search_video_play"/>
+    <fragment android:name="com.snaptube.premium.youtube.PlaylistVideoFragment" android:id="@+id/path_videos"/>
+    <fragment android:label="ShortsPlayFragment" android:name="com.snaptube.premium.shorts.ShortsPlayFragment" android:id="@+id/shorts_play" android:tag="@string/fragment_playback_holder"/>
+    <fragment android:label="SubscriptionListFragment" android:name="com.snaptube.premium.subscription.SubscriptionListFragment" android:id="@+id/sub_list"/>
+    <fragment android:label="WhatsAppDownloadFragment" android:name="com.snaptube.premium.whatsapp.WhatsAppDownloadFragment" android:id="@+id/whatsapp_download"/>
+</navigation>

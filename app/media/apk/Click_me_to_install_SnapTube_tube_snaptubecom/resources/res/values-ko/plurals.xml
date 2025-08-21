@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">사진 1장</item>
+        <item quantity="other">%d개의 사진</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">동영상 1개</item>
+        <item quantity="other">%d개의 동영상</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">작업 1개 다운로드 중...</item>
+        <item quantity="other">%d개 작업 다운로드 중...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">새 알림 %d개</item>
+        <item quantity="other">새 알림 %d개</item>
+    </plurals>
+</resources>

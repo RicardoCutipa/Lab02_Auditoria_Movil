@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/horizontal_sliding_card" android:background="@color/background_block_normal_color" android:paddingLeft="4dp" android:paddingTop="16dp" android:paddingRight="4dp" android:paddingBottom="16dp" android:scrollbars="none" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"/>

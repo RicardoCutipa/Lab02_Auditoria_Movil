@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/card_standard_spacing">
+    <include layout="@layout/card_recommended_sliding_header"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/horizontal_sliding_card" android:background="@color/background_block_normal_color" android:padding="10dp" android:scrollbars="none" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

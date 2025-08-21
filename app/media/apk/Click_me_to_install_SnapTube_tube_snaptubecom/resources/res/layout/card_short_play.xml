@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/card_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:layout_gravity="center" android:id="@+id/cover_layout" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="@android:color/transparent" app:cardElevation="0dp" app:cardPreventCornerOverlap="false">
+        <FrameLayout android:id="@+id/playerContainer" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.snaptube.premium.shorts.view.ShortsPlaybackView android:id="@+id/player_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:show_waiting_cover="false"/>
+        </FrameLayout>
+    </com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout>
+    <com.snaptube.premium.views.WidthFixedImageView android:layout_gravity="center" android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <ProgressBar android:layout_gravity="center" android:id="@+id/shorts_play_loading" android:visibility="gone" android:layout_width="60dp" android:layout_height="60dp" android:indeterminateDrawable="@drawable/progressbar_circle"/>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="bottom" android:id="@+id/bottom_layout" android:background="@drawable/shape_video_detail_mask" android:layout_width="match_parent" android:layout_height="72dp">
+        <ImageView android:id="@+id/avatar_icon" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/svg_icon_default_avatar" android:scaleType="centerCrop" android:adjustViewBounds="true" android:layout_marginStart="16dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <TextView android:textColor="@color/lib_gray100" android:ellipsize="end" android:id="@+id/tv_title" android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="2" android:layout_marginStart="16dp" android:layout_marginEnd="48dp" app:layout_constraintBottom_toBottomOf="@+id/avatar_icon" app:layout_constraintEnd_toStartOf="@+id/iv_download" app:layout_constraintStart_toEndOf="@+id/avatar_icon" app:layout_constraintTop_toTopOf="@+id/avatar_icon" style="@style/body_regular"/>
+        <androidx.appcompat.widget.AppCompatImageView android:id="@+id/iv_download" android:padding="8dp" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginEnd="8dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/ic_download" app:tint="@color/lib_gray100"/>
+        <ProgressBar android:id="@+id/sb_outside" android:layout_width="match_parent" android:layout_height="1dp" android:progressDrawable="@drawable/progress_horizontal_tiny_playback" app:layout_constraintBottom_toBottomOf="0" style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

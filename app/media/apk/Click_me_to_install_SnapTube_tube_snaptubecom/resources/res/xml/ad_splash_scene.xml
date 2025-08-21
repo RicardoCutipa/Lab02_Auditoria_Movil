@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ConstraintSet android:id="@+id/start">
+        <Constraint android:id="@+id/main_container" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="1"/>
+        <Constraint android:id="@+id/end_card_background" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0"/>
+        <Constraint android:id="@+id/end_card_container" android:layout_width="0dp" android:layout_height="wrap_content" android:alpha="0" android:translationY="75dp" android:layout_marginStart="32dp" android:layout_marginEnd="32dp" app:cardBackgroundColor="@color/white_opacity100" app:cardCornerRadius="16dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    </ConstraintSet>
+    <ConstraintSet android:id="@+id/end">
+        <Constraint android:id="@+id/main_container" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0" android:scaleX="1.5" android:scaleY="1.5"/>
+        <Constraint android:id="@+id/end_card_background" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="1"/>
+        <Constraint android:id="@+id/end_card_container" android:layout_width="0dp" android:layout_height="wrap_content" android:alpha="1" android:translationY="0dp" android:layout_marginStart="32dp" android:layout_marginEnd="32dp" app:cardBackgroundColor="@color/white_opacity100" app:cardCornerRadius="16dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    </ConstraintSet>
+    <Transition app:constraintSetEnd="@+id/end" app:constraintSetStart="@+id/start" app:duration="600"/>
+</MotionScene>

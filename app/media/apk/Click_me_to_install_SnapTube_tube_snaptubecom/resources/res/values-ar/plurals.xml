@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="added_to_playlist">
+        <item quantity="zero">تمت إضافة %d ملف إالى قائمة التشغيل</item>
+        <item quantity="one">تمت إضافة %d ملف إالى قائمة التشغيل</item>
+        <item quantity="two">تمت إضافة %d ملفين إالى قائمة التشغيل</item>
+        <item quantity="other">تمت إضافة %d ملفات إالى قائمة التشغيل</item>
+    </plurals>
+    <plurals name="batch_pause_task">
+        <item quantity="zero">تم إيقاف %d مهمة</item>
+        <item quantity="one">تم إيقاف %d مهمة</item>
+        <item quantity="two">تم إيقاف %d مهمتين</item>
+        <item quantity="other">تم إيقاف %d مهام</item>
+    </plurals>
+    <plurals name="batch_resume_task">
+        <item quantity="zero">تم استئناف %d مهمة</item>
+        <item quantity="one">تم استئناف %d مهمة</item>
+        <item quantity="two">تم استئناف %d مهمتين</item>
+        <item quantity="other">تم استئناف %d مهام</item>
+    </plurals>
+    <plurals name="batch_start_download">
+        <item quantity="zero">بدء تحميل %d عنصر</item>
+        <item quantity="one">بدء تحميل %d عنصر</item>
+        <item quantity="two">بدء تحميل %d عنصر</item>
+        <item quantity="other">تحميل %d عناصر دفعة واحدة</item>
+    </plurals>
+    <plurals name="battery_stop">
+        <item quantity="zero">تم تحسين البطارية! وإيقاف %d تطبيق</item>
+        <item quantity="one">تم تحسين البطارية! وإيقاف تطبيق واحد</item>
+        <item quantity="two">تم تحسين البطارية! وإيقاف تطبيقين اثنين</item>
+        <item quantity="few">تم تحسين البطارية! وإيقاف %d تطبيقات</item>
+        <item quantity="many">تم تحسين البطارية! وإيقاف %d تطبيق</item>
+        <item quantity="other">تم تحسين البطارية! وإيقاف %d تطبيق</item>
+    </plurals>
+    <plurals name="choose_audio">
+        <item quantity="zero">لا يوجد ملفات صوتية</item>
+        <item quantity="one">ملف صوتي واحد</item>
+        <item quantity="two">ملفان صوتيان</item>
+        <item quantity="few">%d ملفات صوتية</item>
+        <item quantity="many">%d ملفًا صوتيًا</item>
+        <item quantity="other">%d ملف صوتي</item>
+    </plurals>
+    <plurals name="choose_picture">
+        <item quantity="zero">%d صورة</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتان</item>
+        <item quantity="few">%d صور</item>
+        <item quantity="many">%d صورة</item>
+        <item quantity="other">%d صورة</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="zero">%d فيديو</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%d فيديوهات</item>
+        <item quantity="many">%d فيديو</item>
+        <item quantity="other">%d فيديو</item>
+    </plurals>
+    <plurals name="clean_day_ago">
+        <item quantity="zero">%d يوم مضى</item>
+        <item quantity="one">%d يوم مضى</item>
+        <item quantity="two">%d أيام مضت</item>
+        <item quantity="few">%d أيام مضت</item>
+        <item quantity="many">%d يوم مضت</item>
+        <item quantity="other">%d يوم مضت</item>
+    </plurals>
+    <plurals name="comments">
+        <item quantity="zero">%d تعليقات</item>
+        <item quantity="one">تعليق واحد</item>
+        <item quantity="two">تعليقان</item>
+        <item quantity="few">%d تعليقات</item>
+        <item quantity="many">%d تعليق</item>
+        <item quantity="other">%d تعليق</item>
+    </plurals>
+    <plurals name="count_video">
+        <item quantity="zero">%d فيديو</item>
+        <item quantity="one">فيديو واحد</item>
+        <item quantity="two">فيديوهان</item>
+        <item quantity="few">%d فيديوهات</item>
+        <item quantity="many">%d فيديو</item>
+        <item quantity="other">%d فيديو</item>
+    </plurals>
+    <plurals name="count_video_selected">
+        <item quantity="zero">تم تحديد %d فيديو</item>
+        <item quantity="one">تم تحديد فيديو واحد</item>
+        <item quantity="two">تم تحديد فيديوهين</item>
+        <item quantity="few">تم تحديد %d فيديوهات</item>
+        <item quantity="many">تم تحديد %d فيديو</item>
+        <item quantity="other">تم تحديد %d فيديو</item>
+    </plurals>
+    <plurals name="day_ago">
+        <item quantity="zero">منذ 0 يوم</item>
+        <item quantity="one">منذ 1 يوم</item>
+        <item quantity="two">منذ 2 يوم</item>
+        <item quantity="few">منذ %d أيام</item>
+        <item quantity="many">منذ %d يوم</item>
+        <item quantity="other">منذ %d يوم</item>
+    </plurals>
+    <plurals name="delete_file_plurals">
+        <item quantity="zero">هل انت متأكد من حذف %d ملف؟</item>
+        <item quantity="one">هل انت متأكد من حذف %d ملف؟</item>
+        <item quantity="two">هل انت متأكد من حذف %d ملف؟</item>
+        <item quantity="few">هل انت متأكد من حذف %d ملفات؟</item>
+        <item quantity="many">هل انت متأكد من حذف %d ملف؟</item>
+        <item quantity="other">هل انت متأكد من حذف %d ملفات؟</item>
+    </plurals>
+    <plurals name="delete_item">
+        <item quantity="zero">حذف %d عنصر</item>
+        <item quantity="one">حذف عنصر واحد</item>
+        <item quantity="two">حذف عنصرين</item>
+        <item quantity="few">حذف %d عناصر</item>
+        <item quantity="many">حذف %d عنصر</item>
+        <item quantity="other">حذف %d عنصر</item>
+    </plurals>
+    <plurals name="delete_record_title">
+        <item quantity="zero">حذف %d مدخل</item>
+        <item quantity="one">حذف مدخل واحد</item>
+        <item quantity="two">حذف مدخلين</item>
+        <item quantity="few">حذف %d مدخلات</item>
+        <item quantity="many">حذف %d مدخل</item>
+        <item quantity="other">حذف %d مدخل</item>
+    </plurals>
+    <plurals name="download_videos_as">
+        <item quantity="zero">تحميل %d فيديو كــ</item>
+        <item quantity="one">تحميل فيديو واحد كــ</item>
+        <item quantity="two">تحميل فيديوهين كــ</item>
+        <item quantity="few">تحميل %d فيديوهات كــ</item>
+        <item quantity="many">تحميل %d فيديو كــ</item>
+        <item quantity="other">تحميل %d فيديو كــ</item>
+    </plurals>
+    <plurals name="file_deleted">
+        <item quantity="zero">تم مسح %d ملف</item>
+        <item quantity="one">تم مسح %d ملف</item>
+        <item quantity="two">تم مسح %d ملفات</item>
+        <item quantity="few">تم مسح %d ملفات</item>
+        <item quantity="many">تم مسح %d ملف</item>
+        <item quantity="other">تم مسح %d ملف</item>
+    </plurals>
+    <plurals name="hour_ago">
+        <item quantity="zero">منذ 0 ساعة مضت</item>
+        <item quantity="one">منذ 1 ساعة مضت</item>
+        <item quantity="two">منذ 2 ساعة مضت</item>
+        <item quantity="few">منذ %d ساعات</item>
+        <item quantity="many">منذ %d ساعة</item>
+        <item quantity="other">منذ %d ساعة</item>
+    </plurals>
+    <plurals name="like">
+        <item quantity="zero">إعجاب</item>
+        <item quantity="one">إعجاب واحد</item>
+        <item quantity="two">إعجابان اثنان</item>
+        <item quantity="few">إعجابات</item>
+        <item quantity="many">إعجاب</item>
+        <item quantity="other">إعجاب</item>
+    </plurals>
+    <plurals name="minute_ago">
+        <item quantity="zero">منذ 0 دقيقة مضت</item>
+        <item quantity="one">منذ 1 دقيقة مضت</item>
+        <item quantity="two">منذ 2 دقيقة مضت</item>
+        <item quantity="few">منذ %d دقائق</item>
+        <item quantity="many">منذ %d دقيقة</item>
+        <item quantity="other">منذ %d دقيقة</item>
+    </plurals>
+    <plurals name="month_ago">
+        <item quantity="zero">منذ 0 شهر</item>
+        <item quantity="one">منذ 1 شهر</item>
+        <item quantity="two">منذ شهرين</item>
+        <item quantity="few">منذ %d أشهر</item>
+        <item quantity="many">منذ %d شهراً</item>
+        <item quantity="other">منذ %d شهراً</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="zero">يتم تحميل %d مهمة...</item>
+        <item quantity="one">يتم تحميل مهمة واحدة...</item>
+        <item quantity="two">يتم تحميل مهمتين...</item>
+        <item quantity="few">يتم تحميل %d مهام...</item>
+        <item quantity="many">يتم تحميل %d مهمة...</item>
+        <item quantity="other">يتم تحميل %d مهمة...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="zero">%d إشعار جديد</item>
+        <item quantity="one">إشعار جديد واحد (%d)</item>
+        <item quantity="two">إشعاران جديدان (%d)</item>
+        <item quantity="few">%d إشعارات جديدة</item>
+        <item quantity="many">%d إشعارًا جديدًا</item>
+        <item quantity="other">%d إشعار جديد</item>
+    </plurals>
+    <plurals name="new_comments">
+        <item quantity="zero">تعليق جديد (%d)</item>
+        <item quantity="one">تعليق جديد (%d)</item>
+        <item quantity="two">تعليقان جديدان (%d)</item>
+        <item quantity="few">تعليقات جديدة (%d)</item>
+        <item quantity="many">تعليقات جديدة (%d)</item>
+        <item quantity="other">تعليقات جديدة (%d)</item>
+    </plurals>
+    <plurals name="photos">
+        <item quantity="zero">%d صورة</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتان</item>
+        <item quantity="few">%d صور</item>
+        <item quantity="many">%d صورة</item>
+        <item quantity="other">%d صورة</item>
+    </plurals>
+    <plurals name="playlist_videos">
+        <item quantity="zero">%1$d فيديو · %2$s</item>
+        <item quantity="one">فيديو واحد · %2$s</item>
+        <item quantity="two">فيديوهان · %2$s</item>
+        <item quantity="few">%1$d فيديوهات · %2$s</item>
+        <item quantity="many">%1$d فيديو · %2$s</item>
+        <item quantity="other">%1$d فيديو · %2$s</item>
+    </plurals>
+    <plurals name="recover_deleted_files_number">
+        <item quantity="zero">هناك %d ملفات لاستعادتها</item>
+        <item quantity="one">هناك ملف واحد لاستعادته</item>
+        <item quantity="two">هناك ملفان لاستعادتهما</item>
+        <item quantity="few">هناك %d ملفات لاستعادتها</item>
+        <item quantity="many">هناك %d ملف لاستعادته</item>
+        <item quantity="other">هناك %d ملف لاستعادته</item>
+    </plurals>
+    <plurals name="selected_item_count">
+        <item quantity="zero">%1$d عنصر محدد</item>
+        <item quantity="one">%1$d عنصر محدد</item>
+        <item quantity="two">%1$d عنصرين محددين</item>
+        <item quantity="few">%1$d عناصر محددة</item>
+        <item quantity="many">%1$d عنصر محدد</item>
+        <item quantity="other">%1$d عنصر محدد</item>
+    </plurals>
+    <plurals name="selected_items_num">
+        <item quantity="zero">%d عنصر</item>
+        <item quantity="one">%d عنصر</item>
+        <item quantity="two">%d عنصر</item>
+        <item quantity="few">%d عناصر</item>
+        <item quantity="many">%d عنصر</item>
+        <item quantity="other">%d عنصر</item>
+    </plurals>
+    <plurals name="setting_max_download_data_tasks">
+        <item quantity="zero">بيانات الهاتف : %d مهمة</item>
+        <item quantity="one">بيانات الهاتف : مهمة واحدة</item>
+        <item quantity="two">بيانات الهاتف : مهمتان</item>
+        <item quantity="few">بيانات الهاتف : %d مهام</item>
+        <item quantity="many">بيانات الهاتف : %d مهمة</item>
+        <item quantity="other">بيانات الهاتف : %d مهمة</item>
+    </plurals>
+    <plurals name="setting_max_download_wifi_tasks">
+        <item quantity="zero">واي فاي : %d مهمة</item>
+        <item quantity="one">واي فاي : مهمة واحدة</item>
+        <item quantity="two">واي فاي : مهمتان</item>
+        <item quantity="few">واي فاي : %d مهام</item>
+        <item quantity="many">واي فاي : %d مهمة</item>
+        <item quantity="other">واي فاي : %d مهمة</item>
+    </plurals>
+    <plurals name="top_feed_flash">
+        <item quantity="zero">%d فيديو جديد لأجلك. استمتع!</item>
+        <item quantity="one">فيديو واحد جديد لأجلك. استمتع!</item>
+        <item quantity="two">فيديوهان جديدان لأجلك. استمتع!</item>
+        <item quantity="few">%d فيديوهات جديدة لأجلك. استمتع!</item>
+        <item quantity="many">%d فيديو جديد لأجلك. استمتع!</item>
+        <item quantity="other">%d فيديو جديد لأجلك. استمتع!</item>
+    </plurals>
+    <plurals name="vault_partial_failed_dialog_subtitle">
+        <item quantity="zero">فشل قفل %d ملف، ونجح قفل الباقي.</item>
+        <item quantity="one">فشل قفل ملف واحد، ونجح قفل الباقي.</item>
+        <item quantity="two">فشل قفل ملفين، ونجح قفل الباقي.</item>
+        <item quantity="few">فشل قفل %d ملفات، ونجح قفل الباقي.</item>
+        <item quantity="many">فشل قفل %d ملف، ونجح قفل الباقي.</item>
+        <item quantity="other">فشل قفل %d ملف، ونجح قفل الباقي.</item>
+    </plurals>
+    <plurals name="view_count">
+        <item quantity="zero">%s مشاهدة</item>
+        <item quantity="one">مشاهدة واحدة</item>
+        <item quantity="two">مشاهدتان</item>
+        <item quantity="few">%s مشاهدات</item>
+        <item quantity="many">%s مشاهدة</item>
+        <item quantity="other">%s مشاهدة</item>
+    </plurals>
+    <plurals name="wacleaner_delete_title">
+        <item quantity="zero">حذف %d ملف؟</item>
+        <item quantity="one">حذف ملف واحد؟</item>
+        <item quantity="two">حذف ملفين؟</item>
+        <item quantity="few">حذف %d ملفات؟</item>
+        <item quantity="many">حذف %d ملف؟</item>
+        <item quantity="other">حذف %d ملف؟</item>
+    </plurals>
+</resources>

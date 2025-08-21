@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/container" android:background="@color/background_primary_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/title_bar" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="48dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+        <FrameLayout android:id="@+id/fl_close" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginStart="8dp">
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_close" android:layout_width="24dp" android:layout_height="24dp" app:srcCompat="@drawable/ic_left" app:tint="@color/content_main"/>
+        </FrameLayout>
+        <TextView android:textColor="@color/text_primary_color" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/how_to_download" android:layout_weight="1" android:layout_marginStart="8dp" style="@style/tittle_bold"/>
+        <ImageView android:id="@+id/iv_download" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="22dp" android:layout_marginRight="22dp" android:foreground="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/ic_download_round" app:tint="@color/icon_primary_color"/>
+        <ImageView android:id="@+id/iv_how_to_use" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16dp" android:foreground="?attr/selectableItemBackgroundBorderless" android:layout_marginEnd="16dp" app:srcCompat="@drawable/ic_question_mark" app:tint="@color/icon_primary_color"/>
+    </LinearLayout>
+    <include android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/title_bar" layout="@layout/components_mixed_list_fragment"/>
+    <TextView android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_added" android:background="@color/v5_accent_2_color" android:layout_width="match_parent" android:layout_height="40dp" android:alpha="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/title_bar"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

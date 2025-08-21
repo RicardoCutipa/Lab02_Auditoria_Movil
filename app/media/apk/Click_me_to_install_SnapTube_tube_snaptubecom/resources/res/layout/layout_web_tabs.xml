@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:background="@color/background_primary_color" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:visibility="visible" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:minHeight="?attr/actionBarSize" app:layout_scrollFlags="enterAlways|scroll"/>
+        <com.phoenix.extensions.PagerSlidingTabStrip android:id="@+id/browser_tabs" android:layout_width="160dp" android:layout_height="?attr/actionBarSize" android:layout_marginLeft="46dp" android:layout_marginStart="46dp" app:pstsTabBackground="@null" app:pstsTabPaddingLeftRight="10dp" app:pstsTabTextSize="16sp" app:pstsUnderlineHeight="0dp" style="@style/tab_strip"/>
+    </FrameLayout>
+    <androidx.viewpager.widget.ViewPager android:id="@+id/tab_content_viewpager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

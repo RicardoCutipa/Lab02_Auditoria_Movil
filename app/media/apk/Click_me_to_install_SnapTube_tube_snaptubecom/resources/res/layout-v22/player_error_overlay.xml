@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@android:color/black" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.snaptube.mixed_list.WidthFixedLayout android:layout_gravity="center" android:orientation="horizontal" android:id="@+id/first_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@+id/iv_logo" android:layout_width="40dp" android:layout_height="40dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/ic_youtube_filled" app:tint="#fa1d0b"/>
+            <TextView android:textColor="@color/white_opacity80" android:gravity="center" android:id="@+id/error_tip" android:paddingLeft="48dp" android:paddingRight="48dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:paddingHorizontal="48dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/iv_logo" style="@style/body_regular"/>
+            <TextView android:textColor="@color/attention_main" android:gravity="center" android:id="@+id/load_retry" android:paddingLeft="8dp" android:paddingRight="8dp" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginTop="16dp" android:text="@string/Retry" android:paddingHorizontal="8dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@+id/error_tip" style="@style/body_cta_medium"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.snaptube.mixed_list.WidthFixedLayout>
+</RelativeLayout>

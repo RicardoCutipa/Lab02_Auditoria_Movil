@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/ST.Toolbar">
+        <ImageView android:layout_gravity="end|center_vertical" android:id="@+id/iv_subscribe" android:padding="8dp" android:visibility="visible" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="fitCenter" android:layout_marginEnd="8dp"/>
+    </androidx.appcompat.widget.Toolbar>
+    <FrameLayout android:id="@+id/content_fragment" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+    <com.snaptube.mixed_list.view.FABBatchDownload android:id="@+id/fab_batch_download" android:visibility="gone" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" style="@style/batch_download_btn"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

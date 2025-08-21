@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/content" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.snaptube.premium.base.ui.StSwipeRefreshLayout android:id="@+id/swipe_refresh_layout" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@android:id/list" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </com.snaptube.premium.base.ui.StSwipeRefreshLayout>
+    <include android:layout_gravity="bottom" android:id="@+id/layout_bottom_input" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48dp" layout="@layout/dialog_ytb_replies_input"/>
+    <ViewStub android:id="@+id/list_no_network_tips_view" android:inflatedId="@+id/list_no_network_tips_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ViewStub android:id="@+id/no_data_tips_view" android:inflatedId="@+id/no_data_tips_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

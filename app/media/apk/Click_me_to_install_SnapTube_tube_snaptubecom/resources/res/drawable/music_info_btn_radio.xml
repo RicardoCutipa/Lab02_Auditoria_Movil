@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <size android:height="@dimen/music_info_btn_radio_size" android:width="@dimen/music_info_btn_radio_size"/>
+                    <stroke android:width="@dimen/music_info_btn_radio_stroke_size" android:color="@color/music_info_btn_radio_checked"/>
+                </shape>
+            </item>
+            <item android:left="@dimen/music_info_btn_radio_padding" android:top="@dimen/music_info_btn_radio_padding" android:right="@dimen/music_info_btn_radio_padding" android:bottom="@dimen/music_info_btn_radio_padding">
+                <shape android:shape="oval">
+                    <solid android:color="@color/music_info_btn_radio_checked"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_checked="false">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <size android:height="@dimen/music_info_btn_radio_size" android:width="@dimen/music_info_btn_radio_size"/>
+                    <stroke android:width="@dimen/music_info_btn_radio_stroke_size" android:color="@color/music_info_btn_radio_unchecked"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

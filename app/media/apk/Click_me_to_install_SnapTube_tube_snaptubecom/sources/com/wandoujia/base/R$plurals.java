@@ -1,0 +1,40 @@
+package com.wandoujia.base;
+/* loaded from: classes4.dex */
+public final class R$plurals {
+    public static final int added_to_playlist = 2131689472;
+    public static final int batch_pause_task = 2131689473;
+    public static final int batch_resume_task = 2131689474;
+    public static final int batch_start_download = 2131689475;
+    public static final int battery_stop = 2131689476;
+    public static final int choose_audio = 2131689477;
+    public static final int choose_picture = 2131689478;
+    public static final int choose_video = 2131689479;
+    public static final int clean_day_ago = 2131689480;
+    public static final int comments = 2131689481;
+    public static final int count_video = 2131689482;
+    public static final int count_video_selected = 2131689483;
+    public static final int day_ago = 2131689484;
+    public static final int delete_file_plurals = 2131689485;
+    public static final int delete_item = 2131689486;
+    public static final int delete_record_title = 2131689487;
+    public static final int download_videos_as = 2131689488;
+    public static final int downloading_notification = 2131689495;
+    public static final int file_deleted = 2131689490;
+    public static final int hour_ago = 2131689491;
+    public static final int like = 2131689492;
+    public static final int minute_ago = 2131689493;
+    public static final int month_ago = 2131689494;
+    public static final int new_comments = 2131689497;
+    public static final int photos = 2131689498;
+    public static final int playlist_videos = 2131689499;
+    public static final int recover_deleted_files_number = 2131689500;
+    public static final int selected_item_count = 2131689501;
+    public static final int selected_items_num = 2131689502;
+    public static final int setting_max_download_data_tasks = 2131689503;
+    public static final int setting_max_download_wifi_tasks = 2131689504;
+    public static final int top_feed_flash = 2131689505;
+    public static final int vault_partial_failed_dialog_subtitle = 2131689506;
+    public static final int view_count = 2131689507;
+    public static final int views = 2131689508;
+    public static final int wacleaner_delete_title = 2131689509;
+}

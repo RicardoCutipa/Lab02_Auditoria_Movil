@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 obrázek</item>
+        <item quantity="other">%d obrázků</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%d videí</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">Stahování 1 úkolu...</item>
+        <item quantity="other">Stahování %d úkolů...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nové oznámení</item>
+        <item quantity="few">%d nová oznámení</item>
+        <item quantity="many">%d nového oznámení</item>
+        <item quantity="other">%d nových oznámení</item>
+    </plurals>
+</resources>

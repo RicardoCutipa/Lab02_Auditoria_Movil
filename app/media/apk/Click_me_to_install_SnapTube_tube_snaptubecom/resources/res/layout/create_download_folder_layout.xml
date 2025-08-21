@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/background_block_normal_color" android:padding="15dp" android:layout_width="270dp" android:layout_height="match_parent">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:text="@string/create_folder_title" style="@style/Theme.Youtube.Text.Title"/>
+    <TextView android:textSize="16sp" android:textColor="@color/text_secondary_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="@string/create_folder_content"/>
+    <EditText android:textSize="16sp" android:id="@+id/folder_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/create_folder_hint" android:singleLine="true" style="@style/holo_edittext"/>
+    <LinearLayout android:gravity="end" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp">
+        <Button android:id="@+id/cancel" android:layout_width="wrap_content" android:layout_height="@dimen/default_dialog_button_height" android:text="@string/cancel" style="@style/Theme.Youtube.Button.Dialog.Negative"/>
+        <Button android:id="@+id/ok" android:layout_width="wrap_content" android:layout_height="@dimen/default_dialog_button_height" android:text="@string/confirm" style="@style/Theme.Youtube.Button.Dialog.Positive"/>
+    </LinearLayout>
+</LinearLayout>

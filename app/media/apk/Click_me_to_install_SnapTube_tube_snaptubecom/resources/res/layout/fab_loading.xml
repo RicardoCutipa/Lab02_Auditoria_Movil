@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.snaptube.premium.fragment.FabLoadingView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="80dp" android:layout_height="80dp">
+    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/fab_grey_background"/>
+    <View android:id="@+id/center_anchor" android:visibility="invisible" android:layout_width="1dp" android:layout_height="1dp" android:layout_centerInParent="true"/>
+    <ImageView android:id="@+id/progress_bar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="-6dp" android:src="@drawable/ic_loading_white" android:layout_alignBottom="@+id/center_anchor" android:layout_centerHorizontal="true"/>
+</com.snaptube.premium.fragment.FabLoadingView>

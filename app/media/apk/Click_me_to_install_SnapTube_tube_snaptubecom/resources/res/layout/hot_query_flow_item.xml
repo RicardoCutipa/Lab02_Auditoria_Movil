@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@drawable/shape_corner_12dp_gray_weak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp">
+    <TextView android:ellipsize="end" android:gravity="center" android:id="@+id/tv_hot_query" android:layout_width="wrap_content" android:layout_height="@dimen/flow_item_height" android:singleLine="true" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/hot_query_text_style"/>
+    <ImageView android:id="@+id/iv_hot_query" android:visibility="gone" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginLeft="4dp" android:scaleType="centerCrop" app:layout_constraintBottom_toBottomOf="@+id/tv_hot_query" app:layout_constraintStart_toEndOf="@+id/tv_hot_query" app:layout_constraintTop_toTopOf="@+id/tv_hot_query"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

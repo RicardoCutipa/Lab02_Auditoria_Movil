@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 រូបភាព</item>
+        <item quantity="other">%d រូបភាព</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">វីដេអូ 1</item>
+        <item quantity="other">វីដេអូ %d</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">កំពុងទាញយកកិច្ចការ 1...</item>
+        <item quantity="other">កំពុងទាញយកកិច្ចការ %d...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">ការជូនដំណឹងថ្មី %d</item>
+        <item quantity="other">ការជូនដំណឹងថ្មី %d</item>
+    </plurals>
+</resources>

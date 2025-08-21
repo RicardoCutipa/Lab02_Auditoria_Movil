@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="1dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+    <ImageView android:id="@+id/iv_item_node_first_icon" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginRight="16dp" android:layout_marginEnd="16dp"/>
+    <TextView android:textAppearance="@style/body_regular" android:textColor="@color/content_main" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="16dp" android:maxWidth="200dp"/>
+    <ImageView android:id="@+id/iv" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginLeft="9dp" android:layout_marginStart="9dp" app:tint="?attr/contentSoftColor"/>
+    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_item_node_first_check_container" android:layout_width="wrap_content" android:layout_height="match_parent">
+        <TextView android:textAppearance="@style/caption_regular" android:textColor="@color/content_soft" android:id="@+id/size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" android:text="20.58M"/>
+        <ImageView android:id="@+id/iv_item_node_check" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/pb_item_node_first_loading" style="@style/CleanProgressbarJunkHandling"/>
+</LinearLayout>

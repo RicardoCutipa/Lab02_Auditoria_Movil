@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="@dimen/text_size_xxlarge" android:textColor="@color/text_primary_color" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tip_no_network_title"/>
+    <TextView android:textSize="@dimen/text_size_small" android:textColor="@color/text_secondary_color" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/no_network_text_margin" android:layout_marginTop="@dimen/title_subtitle_matgin" android:layout_marginRight="@dimen/no_network_text_margin" android:text="@string/no_network" android:layout_marginStart="@dimen/no_network_text_margin" android:layout_marginEnd="@dimen/no_network_text_margin"/>
+    <Button android:id="@+id/set_network" android:text="@string/open_connection_setting" style="@style/tips_button"/>
+</LinearLayout>

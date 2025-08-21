@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center" android:id="@android:id/background">
+        <selector>
+            <item android:state_pressed="true">
+                <shape android:shape="rectangle">
+                    <size android:height="4dp"/>
+                    <solid android:color="@color/video_seekbar_bg_color"/>
+                    <corners android:radius="2dp"/>
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:height="2dp"/>
+                    <corners android:radius="1dp"/>
+                    <solid android:color="@color/video_seekbar_bg_color"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+    <item android:gravity="center" android:id="@android:id/secondaryProgress">
+        <scale android:scaleWidth="100%">
+            <selector>
+                <item android:state_pressed="true">
+                    <shape android:shape="rectangle">
+                        <size android:height="4dp"/>
+                        <solid android:color="@color/progress_bar_secondary"/>
+                        <corners android:radius="2dp"/>
+                    </shape>
+                </item>
+                <item>
+                    <shape android:shape="rectangle">
+                        <size android:height="2dp"/>
+                        <solid android:color="@color/progress_bar_secondary"/>
+                        <corners android:radius="1dp"/>
+                    </shape>
+                </item>
+            </selector>
+        </scale>
+    </item>
+    <item android:gravity="center" android:id="@android:id/progress">
+        <scale android:scaleWidth="100%">
+            <selector>
+                <item android:state_pressed="true">
+                    <shape android:shape="rectangle">
+                        <size android:height="4dp"/>
+                        <corners android:radius="2dp"/>
+                        <solid android:color="@color/progress_bar_progress"/>
+                    </shape>
+                </item>
+                <item>
+                    <shape android:shape="rectangle">
+                        <size android:height="2dp"/>
+                        <corners android:radius="1dp"/>
+                        <solid android:color="@color/progress_bar_progress"/>
+                    </shape>
+                </item>
+            </selector>
+        </scale>
+    </item>
+</layer-list>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/status_bar_space" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintTop_toTopOf="0"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@+id/status_layout" android:background="@color/bg" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.appcompat.widget.AppCompatTextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/myfiles_downloaded" android:layout_marginStart="16dp" style="@style/TitleTextView"/>
+            <com.snaptube.premium.views.DownloadEmptyView android:id="@+id/download_empty_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+        <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/files_coordinator_layout" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.google.android.material.appbar.AppBarLayout android:id="@+id/app_bar_layout" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp">
+                <com.snaptube.premium.files.downloading.view.DownloadingHeaderView android:id="@+id/downloading_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/files_downloading_head_view_height" app:layout_scrollFlags="exitUntilCollapsed|scroll"/>
+            </com.google.android.material.appbar.AppBarLayout>
+            <FrameLayout android:id="@+id/downloaded_container" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <FrameLayout android:layout_gravity="bottom" android:id="@+id/music_bar_container" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <ProgressBar android:layout_gravity="center" android:id="@+id/downloaded_pb_loading" android:visibility="gone" android:layout_width="38dp" android:indeterminate="true" style="@style/progress_circle"/>
+    </FrameLayout>
+</LinearLayout>

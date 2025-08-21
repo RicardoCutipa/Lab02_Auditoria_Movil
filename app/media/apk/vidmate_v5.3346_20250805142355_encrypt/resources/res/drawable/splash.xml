@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="fill">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#ffffff" android:endColor="#ffffff" android:angle="270"/>
+        </shape>
+    </item>
+    <item>
+        <bitmap android:gravity="top" android:src="@drawable/img_splash_top" android:antialias="true" android:tileMode="clamp"/>
+    </item>
+    <item android:bottom="290dp">
+        <bitmap android:gravity="bottom|center_horizontal" android:src="@drawable/img_splash_info" android:antialias="true" android:tileMode="disabled"/>
+    </item>
+    <item android:bottom="190dp">
+        <bitmap android:gravity="bottom|center_horizontal" android:src="@drawable/img_splash_slogan" android:antialias="true" android:tileMode="disabled"/>
+    </item>
+    <item android:bottom="65dp">
+        <bitmap android:gravity="bottom|center_horizontal" android:src="@drawable/img_logo" android:antialias="true" android:tileMode="disabled"/>
+    </item>
+</layer-list>

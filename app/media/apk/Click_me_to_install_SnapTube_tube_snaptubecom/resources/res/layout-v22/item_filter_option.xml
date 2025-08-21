@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@drawable/bg_item_filter_option" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="16dp">
+    <TextView android:textSize="14sp" android:textColor="@color/selector_text_enable" android:gravity="center" android:id="@+id/tv_option" android:layout_width="wrap_content" android:layout_height="30dp"/>
+    <ImageView android:layout_gravity="center_vertical" android:id="@+id/iv_cancel" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginStart="10dp" app:srcCompat="@drawable/ic_cancel_filter"/>
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.snaptube.premium.views.SettingPreferenceCategory android:layout="@layout/preference_settings_title_secondary" android:title="@string/app_theme" android:selectable="false"/>
+    <com.snaptube.premium.views.SettingSelectCompatSvgPreference android:layout="@layout/preference_settings_select" android:title="@string/setting_system_setting_theme" android:key="@string/key_setting_system_setting_theme"/>
+    <com.snaptube.premium.views.SettingSelectCompatSvgPreference android:layout="@layout/preference_settings_select" android:title="@string/light" android:key="@string/key_setting_theme_light"/>
+    <com.snaptube.premium.views.SettingSelectCompatSvgPreference android:layout="@layout/preference_settings_select" android:title="@string/dark" android:key="@string/key_setting_theme_dark"/>
+    <com.snaptube.premium.views.SettingPreferenceCategory android:layout="@layout/preference_settings_divider" android:selectable="false" android:key="@string/key_setting_home_decoration_divider"/>
+    <com.snaptube.premium.views.SettingPreferenceCategory android:layout="@layout/preference_settings_title_secondary" android:title="@string/homepage" android:selectable="false" android:key="@string/key_setting_home_title"/>
+    <com.snaptube.premium.views.SettingSwitchPreference android:layout="@layout/preference_settings_switch_secondary" android:title="@string/homepage_decoration" android:key="@string/key_setting_home_decoration"/>
+</PreferenceScreen>

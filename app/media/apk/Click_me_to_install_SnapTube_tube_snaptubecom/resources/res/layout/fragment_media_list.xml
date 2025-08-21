@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/refresh_fragment_media_list_refresh" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                <include android:id="@+id/layout_lock_tip" layout="@layout/layout_lock_tip"/>
+                <com.recyclerview_fastscroll.views.FastScrollRecyclerView android:id="@+id/rv_media" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:fastScrollDrawBackground="false" app:fastScrollDrawPopup="false" app:fastScrollEnableThumbInactiveColor="false" app:fastScrollThumbColor="@color/fast_scroll_recyclerview_thumb_color"/>
+            </LinearLayout>
+            <include android:layout_gravity="end|bottom" android:id="@+id/bt_reback_top" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16dp" android:layout_marginBottom="80dp" android:layout_marginEnd="16dp" layout="@layout/reback_top_button"/>
+            <include android:id="@+id/lay_empty" layout="@layout/lay_vault_empty"/>
+            <ProgressBar android:layout_gravity="center" android:id="@+id/pb_loading" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/progress_circle"/>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</FrameLayout>

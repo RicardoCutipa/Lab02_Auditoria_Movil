@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/icon_image_view" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" app:srcCompat="@drawable/ic_dialog_snaptube_logo"/>
+            <TextView android:textSize="16dp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:gravity="center" android:id="@+id/tv_about_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dialog_horizontal_margin" android:layout_marginTop="12dp" android:layout_marginRight="@dimen/dialog_horizontal_margin" android:text="@string/setting_dialog_checking_update" android:maxLines="3"/>
+            <ProgressBar android:id="@+id/check_progressBar" android:visibility="gone" android:layout_width="25dp" android:layout_height="25dp" android:layout_marginTop="10dp" style="?android:attr/progressBarStyleSmall"/>
+            <TextView android:textSize="@dimen/about_dialog_middle_text" android:textColor="@color/text_secondary_color" android:id="@+id/tv_about_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+            <TextView android:textSize="@dimen/about_dialog_small_text" android:textColor="@color/text_secondary_color" android:id="@+id/copy_right_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp"/>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

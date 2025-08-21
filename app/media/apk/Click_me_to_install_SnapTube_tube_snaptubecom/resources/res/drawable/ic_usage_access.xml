@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="80dp" android:width="80dp" android:viewportWidth="80" android:viewportHeight="80">
+    <path android:fillColor="#ffcd22" android:pathData="M66,14L66,66A8,8 0,0 1,58 74L18,74A8,8 0,0 1,10 66L10,14A8,8 0,0 1,18 6L58,6A8,8 0,0 1,66 14z"/>
+    <path android:fillColor="#ffffff" android:pathData="M20,18L24,18A2,2 0,0 1,26 20L26,24A2,2 0,0 1,24 26L20,26A2,2 0,0 1,18 24L18,20A2,2 0,0 1,20 18z"/>
+    <path android:fillColor="#ffffff" android:pathData="M31,20L57,20A1,1 0,0 1,58 21L58,23A1,1 0,0 1,57 24L31,24A1,1 0,0 1,30 23L30,21A1,1 0,0 1,31 20z" android:fillAlpha="0.6"/>
+    <path android:fillColor="#ffffff" android:pathData="M20,36L24,36A2,2 0,0 1,26 38L26,42A2,2 0,0 1,24 44L20,44A2,2 0,0 1,18 42L18,38A2,2 0,0 1,20 36z"/>
+    <path android:fillColor="#ffffff" android:pathData="M31,38L57,38A1,1 0,0 1,58 39L58,41A1,1 0,0 1,57 42L31,42A1,1 0,0 1,30 41L30,39A1,1 0,0 1,31 38z" android:fillAlpha="0.6"/>
+    <path android:fillColor="#ffffff" android:pathData="M20,54L24,54A2,2 0,0 1,26 56L26,60A2,2 0,0 1,24 62L20,62A2,2 0,0 1,18 60L18,56A2,2 0,0 1,20 54z"/>
+    <path android:fillColor="#ffffff" android:pathData="M31,56L57,56A1,1 0,0 1,58 57L58,59A1,1 0,0 1,57 60L31,60A1,1 0,0 1,30 59L30,57A1,1 0,0 1,31 56z" android:fillAlpha="0.6"/>
+    <group>
+        <clip-path android:pathData="M50,50h28v28h-28z"/>
+        <path android:fillColor="#4d90ff" android:pathData="M64,64m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0"/>
+        <path android:fillColor="#ffffff" android:pathData="M56.381,57.548C56.723,57.206 57.277,57.206 57.619,57.548L59.553,59.482C60.833,58.65 62.36,58.167 64,58.167C65.64,58.167 67.168,58.65 68.447,59.482L70.381,57.548C70.723,57.206 71.277,57.206 71.619,57.548C71.961,57.89 71.961,58.444 71.619,58.785L69.81,60.594C71.267,62.069 72.167,64.096 72.167,66.333V68.819C72.167,69.379 71.713,69.833 71.152,69.833H56.848C56.288,69.833 55.833,69.379 55.833,68.819V66.333C55.833,64.096 56.733,62.069 58.19,60.594L56.381,58.785C56.04,58.444 56.04,57.89 56.381,57.548ZM61.667,66.333C61.667,66.978 61.145,67.5 60.5,67.5C59.856,67.5 59.333,66.978 59.333,66.333C59.333,65.689 59.856,65.167 60.5,65.167C61.145,65.167 61.667,65.689 61.667,66.333ZM67.5,67.5C68.145,67.5 68.667,66.978 68.667,66.333C68.667,65.689 68.145,65.167 67.5,65.167C66.856,65.167 66.334,65.689 66.334,66.333C66.334,66.978 66.856,67.5 67.5,67.5Z" android:fillType="evenOdd"/>
+    </group>
+</vector>

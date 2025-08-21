@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/content" android:layout_width="match_parent" android:layout_height="match_parent" android:splitMotionEvents="false">
+    <com.phoenix.view.CommonViewPager android:id="@+id/common_view_pager" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.phoenix.extensions.PagerSlidingTabStrip android:layout_gravity="top|center_horizontal" android:id="@+id/tabs" android:paddingTop="48dp" android:layout_width="wrap_content" android:layout_height="@dimen/home_search_tab_height" app:pstsShouldDivision="false" app:pstsTabBackground="@color/transparent" app:pstsTabPaddingLeftRight="14dp" app:pstsUnderlineHeight="0dp" style="@style/tab_strip"/>
+</FrameLayout>

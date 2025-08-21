@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.ethanhua.skeleton.shimmerlayout.ShimmerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="64dp">
+    <ImageView android:layout_gravity="start|center_vertical" android:id="@+id/view_skeleton_cover" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_video" android:layout_marginStart="18dp" app:tint="@color/gray_weak"/>
+    <View android:layout_gravity="start|center_vertical" android:id="@+id/view_skeleton_first" android:background="@drawable/shape_corner_4dp_gray_weak" android:layout_width="121dp" android:layout_height="12dp" android:layout_marginBottom="12dp" android:layout_marginStart="58dp"/>
+    <View android:layout_gravity="start|center_vertical" android:id="@+id/view_skeleton_second" android:background="@drawable/shape_corner_4dp_gray_weak" android:layout_width="152dp" android:layout_height="12dp" android:layout_marginTop="12dp" android:layout_marginStart="58dp"/>
+</com.ethanhua.skeleton.shimmerlayout.ShimmerLayout>

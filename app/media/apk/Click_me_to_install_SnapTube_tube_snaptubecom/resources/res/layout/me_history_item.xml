@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/selector_card_background" android:layout_width="wrap_content" android:layout_height="120dp">
+    <androidx.cardview.widget.CardView style="@style/CardCover.Small">
+        <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="@null"/>
+        <View android:layout_gravity="bottom" android:id="@+id/bottom_shadow_layer" android:background="@drawable/gradient_shadow_layer" android:layout_width="match_parent" android:layout_height="@dimen/small_video_cover_shadow_height"/>
+        <TextView android:textSize="11sp" android:layout_gravity="end|bottom" android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/card_video_duration"/>
+        <ProgressBar android:layout_gravity="bottom" android:id="@+id/progress_bar" android:layout_width="match_parent" android:layout_height="2dp" android:max="100" android:progressDrawable="@drawable/progress_horizontal_tiny_playback" style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+    </androidx.cardview.widget.CardView>
+    <TextView android:textSize="12sp" android:textColor="@color/selector_text_enable" android:ellipsize="end" android:id="@+id/title" android:layout_width="130dp" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:maxLines="2"/>
+</LinearLayout>

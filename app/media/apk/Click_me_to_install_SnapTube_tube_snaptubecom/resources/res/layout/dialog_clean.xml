@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/ll_dialog_clean_container" android:background="@drawable/shape_corner_8dp_bg" android:padding="20dp" android:layout_width="300dp" android:layout_height="wrap_content">
+    <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/clean_text_primary_color" android:id="@+id/title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"/>
+    <TextView android:textSize="16sp" android:textColor="@color/text_primary_color" android:id="@+id/tv_dialog_clean_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"/>
+    <FrameLayout android:id="@+id/fl_dialog_clean_middle_container" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <LinearLayout android:gravity="end" android:id="@+id/ll_dialog_clean_bottom_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp">
+        <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/clean_sub_text" android:id="@+id/tv_dialog_clean_cancel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dialog_subscription_cancel"/>
+        <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/clean_accent_color" android:id="@+id/tv_dialog_clean_allow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="28dp" android:text="@string/allow_clean" android:layout_marginStart="28dp"/>
+    </LinearLayout>
+</LinearLayout>

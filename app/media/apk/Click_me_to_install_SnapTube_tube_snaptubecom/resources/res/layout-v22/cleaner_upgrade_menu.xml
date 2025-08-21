@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/ll_upgrade" android:background="@drawable/bg_corner_12_white" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="wrap_content" android:layout_height="24dp" android:paddingHorizontal="4dp">
+        <com.airbnb.lottie.LottieAnimationView android:id="@+id/lottie_animation" android:layout_width="16dp" android:layout_height="16dp" app:lottie_autoPlay="true" app:lottie_rawRes="@raw/animation_clean_home_cleaner_guide"/>
+        <TextView android:textSize="12sp" android:textStyle="bold" android:textColor="@color/text_primary_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:text="@string/upgrade" android:layout_marginStart="4dp" android:layout_marginEnd="8dp"/>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 poză</item>
+        <item quantity="other">%d imagini</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 videoclip</item>
+        <item quantity="other">%d videoclipuri</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">Se descarcă 1 sarcină...</item>
+        <item quantity="other">Se descarcă %d sarcini...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d notificare nouă</item>
+        <item quantity="few">%d notificări noi</item>
+        <item quantity="other">%d de notificări noi</item>
+    </plurals>
+</resources>

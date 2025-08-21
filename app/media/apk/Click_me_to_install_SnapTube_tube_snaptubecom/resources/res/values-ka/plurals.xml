@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 სურათი</item>
+        <item quantity="other">%d სურათი</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 ვიდეო</item>
+        <item quantity="other">%d ვიდეო</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">მიმდინარეობს 1 დავალების ჩამოტვირთვა...</item>
+        <item quantity="other">მიმდინარეობს %d ამოცანის ჩამოტვირთვა...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d ახალი შეტყობინება</item>
+        <item quantity="other">%d ახალი შეტყობინება</item>
+    </plurals>
+</resources>

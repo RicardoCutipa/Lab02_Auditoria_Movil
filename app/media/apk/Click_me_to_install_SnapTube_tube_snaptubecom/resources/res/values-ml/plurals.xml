@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 ചിത്രം</item>
+        <item quantity="other">%d ചിത്രങ്ങൾ</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 വീഡിയോ</item>
+        <item quantity="other">%d വീഡിയോകൾ</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">ഒരു ടാസ്‌ക് ഡൗൺലോഡ് ചെയ്യുന്നു...</item>
+        <item quantity="other">%d ടാസ്ക്കുകൾ ഡൗൺലോഡ് ചെയ്യുന്നു...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d പുതിയ അറിയിപ്പ്</item>
+        <item quantity="other">%d പുതിയ അറിയിപ്പുകൾ</item>
+    </plurals>
+</resources>

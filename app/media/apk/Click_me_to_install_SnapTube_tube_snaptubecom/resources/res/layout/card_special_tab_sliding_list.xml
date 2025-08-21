@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <View android:layout_gravity="bottom" android:background="@color/background_content_color" android:layout_width="match_parent" android:layout_height="10dp"/>
+    <LinearLayout android:gravity="center" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@+id/dots_group" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp"/>
+    <com.snaptube.mixed_list.widget.AdaptiveViewPager android:id="@+id/view_pager" android:paddingBottom="5dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp"/>
+</FrameLayout>

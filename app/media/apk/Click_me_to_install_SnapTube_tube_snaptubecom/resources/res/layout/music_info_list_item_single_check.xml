@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="@dimen/music_info_list_item_single_check_height">
+    <RadioButton android:id="@+id/btnRadio" style="@style/music_info_radio_button"/>
+    <TextView android:id="@+id/title" android:layout_toRightOf="@+id/btnRadio" android:layout_alignTop="@+id/btnRadio" android:layout_alignBottom="@+id/btnRadio" android:layout_toEndOf="@+id/btnRadio" style="@style/music_info_choose_item_title"/>
+    <TextView android:id="@+id/subtitle" android:layout_toRightOf="@+id/btnRadio" android:layout_below="@+id/title" android:layout_toEndOf="@+id/btnRadio" style="@style/music_info_choose_item_subtitle"/>
+</RelativeLayout>

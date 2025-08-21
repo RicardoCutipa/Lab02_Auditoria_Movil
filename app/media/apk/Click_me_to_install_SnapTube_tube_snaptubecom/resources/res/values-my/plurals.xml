@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">ပုံ ၁ ပုံ</item>
+        <item quantity="other">%d ပုံများ</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">ဗီဒီယို ၁ ခု</item>
+        <item quantity="other">ဗီဒီယို %d ခု</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">လုပ်ဆောင်စရာ 1 ခုကို ဒေါင်းလုဒ်လုပ်နေသည်...</item>
+        <item quantity="other">လုပ်ဆောင်စရာ %d ခုကို ဒေါင်းလုဒ်လုပ်နေသည်...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">အကြောင်းကြားချက်အသစ် %d ခု</item>
+        <item quantity="other">အကြောင်းကြားချက်အသစ် %d ခု</item>
+    </plurals>
+</resources>

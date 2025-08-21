@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <RelativeLayout android:id="@+id/relative_layout" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:id="@+id/cover_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bg_layer" android:scaleType="centerCrop"/>
+        </com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout>
+        <TextView android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignRight="@+id/cover_layout" android:layout_alignBottom="@+id/cover_layout" android:layout_alignEnd="@+id/cover_layout" style="@style/card_video_duration"/>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_below="@+id/relative_layout">
+        <TextView android:textSize="14dp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:id="@+id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:lines="2" android:layout_weight="1"/>
+    </LinearLayout>
+</RelativeLayout>

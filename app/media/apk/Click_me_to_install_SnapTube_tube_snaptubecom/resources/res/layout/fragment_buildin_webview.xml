@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/background_content_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.snaptube.premium.hybrid.CustomWebViewContent android:id="@+id/webView_content" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0"/>
+    <com.snaptube.premium.hybrid.WebViewProgressBar android:id="@+id/progress_bar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="2dp" android:progressDrawable="@drawable/progress_horizontal_transparent" app:layout_constraintTop_toTopOf="0" style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+    <include android:id="@+id/no_network_view" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/no_network_tips_view"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

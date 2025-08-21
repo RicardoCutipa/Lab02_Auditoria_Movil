@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:paddingLeft="28dp" android:paddingTop="16dp" android:paddingRight="28dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_icon" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:layout_marginStart="12dp"/>
+    <TextView android:textColor="@color/content_soft" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toStartOf="@+id/iv_right_icon" android:layout_toEndOf="@+id/iv_icon" style="@style/body_regular"/>
+    <ImageView android:id="@+id/iv_right_icon" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_copy" android:layout_centerVertical="true" android:layout_marginEnd="18dp" android:layout_alignParentEnd="true" app:tint="@color/content_soft"/>
+</RelativeLayout>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="added_to_playlist">
+        <item quantity="one">%d file is added to playlist</item>
+        <item quantity="other">%d files are added to playlist</item>
+    </plurals>
+    <plurals name="batch_pause_task">
+        <item quantity="one">Paused 1 task</item>
+        <item quantity="other">Paused %d tasks</item>
+    </plurals>
+    <plurals name="batch_resume_task">
+        <item quantity="one">Resumed 1 task</item>
+        <item quantity="other">Resumed %d tasks</item>
+    </plurals>
+    <plurals name="batch_start_download">
+        <item quantity="one">Start downloading 1 item</item>
+        <item quantity="other">Start downloading %d items</item>
+    </plurals>
+    <plurals name="battery_stop">
+        <item quantity="one">Battery optimized! 1 App stopped</item>
+        <item quantity="other">Battery optimized! %d Apps stopped</item>
+    </plurals>
+    <plurals name="choose_audio">
+        <item quantity="one">1 audio</item>
+        <item quantity="other">%d audios</item>
+    </plurals>
+    <plurals name="choose_picture">
+        <item quantity="one">1 picture</item>
+        <item quantity="other">%d pictures</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <plurals name="clean_day_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="comments">
+        <item quantity="zero">Comment %d</item>
+        <item quantity="one">Comment %d</item>
+        <item quantity="other">Comments %d</item>
+    </plurals>
+    <plurals name="count_video">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+    <plurals name="count_video_selected">
+        <item quantity="one">1 video selected</item>
+        <item quantity="other">%d videos selected</item>
+    </plurals>
+    <plurals name="day_ago">
+        <item quantity="one">1 day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+    <plurals name="delete_file_plurals">
+        <item quantity="one">Are you sure to delete %d file?</item>
+        <item quantity="other">Are you sure to delete %d files?</item>
+    </plurals>
+    <plurals name="delete_item">
+        <item quantity="one">Delete 1 item</item>
+        <item quantity="other">Delete %d items</item>
+    </plurals>
+    <plurals name="delete_record_title">
+        <item quantity="one">Delete 1 record?</item>
+        <item quantity="other">Delete %d records?</item>
+    </plurals>
+    <plurals name="download_videos_as">
+        <item quantity="one">Download %d video as</item>
+        <item quantity="other">Download %d videos as</item>
+    </plurals>
+    <plurals name="error_over_count">
+        <item quantity="one">You can only select up to %1$d media file</item>
+        <item quantity="many">You can only select up to %1$d media files</item>
+        <item quantity="other">You can only select up to %1$d media files</item>
+    </plurals>
+    <plurals name="file_deleted">
+        <item quantity="one">%d file deleted</item>
+        <item quantity="other">%d files deleted</item>
+    </plurals>
+    <plurals name="hour_ago">
+        <item quantity="one">1 hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+    <plurals name="like">
+        <item quantity="one">like</item>
+        <item quantity="other">likes</item>
+    </plurals>
+    <plurals name="minute_ago">
+        <item quantity="one">1 min ago</item>
+        <item quantity="other">%d mins ago</item>
+    </plurals>
+    <plurals name="month_ago">
+        <item quantity="one">1 month ago</item>
+        <item quantity="other">%d months ago</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">Downloading 1 task...</item>
+        <item quantity="other">Downloading %d tasks...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d new notification</item>
+        <item quantity="other">%d new notifications</item>
+    </plurals>
+    <plurals name="new_comments">
+        <item quantity="one">New Comment (1)</item>
+        <item quantity="other">New Comments (%d)</item>
+    </plurals>
+    <plurals name="photos">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <plurals name="playlist_videos">
+        <item quantity="one">%1$d Video · %2$s</item>
+        <item quantity="other">%1$d Videos · %2$s</item>
+    </plurals>
+    <plurals name="recover_deleted_files_number">
+        <item quantity="one">1 file to recover</item>
+        <item quantity="other">%d files to recover</item>
+    </plurals>
+    <plurals name="selected_item_count">
+        <item quantity="one">%1$d item selected</item>
+        <item quantity="other">%1$d items selected</item>
+    </plurals>
+    <plurals name="selected_items_num">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="setting_max_download_data_tasks">
+        <item quantity="one">Mobile data : 1 task</item>
+        <item quantity="other">Mobile data : %d tasks</item>
+    </plurals>
+    <plurals name="setting_max_download_wifi_tasks">
+        <item quantity="one">WIFI：1 task</item>
+        <item quantity="other">WIFI：%d tasks</item>
+    </plurals>
+    <plurals name="top_feed_flash">
+        <item quantity="one">1 new video for you. Enjoy!</item>
+        <item quantity="other">%d new videos for you. Enjoy!</item>
+    </plurals>
+    <plurals name="vault_partial_failed_dialog_subtitle">
+        <item quantity="one">%d file failed to be locked, others succeeded.</item>
+        <item quantity="other">%d files failed to be locked, others succeeded.</item>
+    </plurals>
+    <plurals name="view_count">
+        <item quantity="one">%s view</item>
+        <item quantity="other">%s views</item>
+    </plurals>
+    <plurals name="views">
+        <item quantity="one">View</item>
+        <item quantity="other">Views</item>
+    </plurals>
+    <plurals name="wacleaner_delete_title">
+        <item quantity="one">Delete 1 file?</item>
+        <item quantity="other">Delete %d files?</item>
+    </plurals>
+</resources>

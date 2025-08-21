@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:wandoujia="http://schemas.android.com/apk/res-auto" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include android:id="@+id/homepage_notification" layout="@layout/homepage_emergency_notification"/>
+    <ScrollView android:id="@+id/scroll_view" android:scrollbars="none" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/homepage_notification">
+        <LinearLayout android:orientation="vertical" android:paddingTop="14dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="6dp" android:layout_marginRight="6dp">
+            <com.snaptube.premium.sites.DragSortGridView android:id="@+id/grid" android:background="@null" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:listSelector="@color/transparent" android:drawSelectorOnTop="false" android:cacheColorHint="@null" android:verticalSpacing="10dp" android:stretchMode="columnWidth" android:numColumns="5"/>
+            <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" wandoujia:ratioHeight="1" wandoujia:ratioWidth="5"/>
+        </LinearLayout>
+    </ScrollView>
+    <include android:id="@+id/lay_empty" layout="@layout/no_data_tips_view"/>
+</RelativeLayout>

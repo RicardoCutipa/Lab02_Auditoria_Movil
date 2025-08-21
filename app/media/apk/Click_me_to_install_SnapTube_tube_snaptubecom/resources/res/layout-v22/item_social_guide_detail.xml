@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:layout_constraintBottom_toTopOf="@+id/tv_open" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/content_soft" android:id="@+id/tv_title1" android:paddingLeft="16dp" android:paddingTop="18dp" android:paddingRight="16dp" android:paddingBottom="18dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:paddingVertical="18dp" style="@style/body_regular"/>
+            <ImageView android:layout_gravity="center_horizontal" android:id="@+id/iv_guide_1" android:layout_width="204dp" android:layout_height="120dp"/>
+            <TextView android:textColor="@color/content_soft" android:id="@+id/tv_title2" android:paddingLeft="16dp" android:paddingTop="18dp" android:paddingRight="16dp" android:paddingBottom="18dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:paddingVertical="18dp" style="@style/body_regular"/>
+            <ImageView android:layout_gravity="center_horizontal" android:id="@+id/iv_guide_2" android:layout_width="204dp" android:layout_height="120dp"/>
+            <TextView android:textColor="@color/content_soft" android:id="@+id/tv_title3" android:paddingLeft="16dp" android:paddingTop="18dp" android:paddingRight="16dp" android:paddingBottom="18dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:paddingVertical="18dp" style="@style/body_regular"/>
+            <ImageView android:layout_gravity="center_horizontal" android:id="@+id/iv_guide_3" android:layout_width="204dp" android:layout_height="120dp"/>
+        </LinearLayout>
+    </ScrollView>
+    <TextView android:id="@+id/tv_open" android:layout_width="match_parent" android:layout_height="44dp" android:layout_margin="16dp" app:layout_constraintBottom_toBottomOf="0" style="@style/ST.Widget.TextButton.Brand"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

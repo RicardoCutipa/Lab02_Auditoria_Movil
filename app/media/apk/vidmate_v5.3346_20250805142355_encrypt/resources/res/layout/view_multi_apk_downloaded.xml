@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="vertical" android:background="@color/white" android:paddingTop="@dimen/dp_8" android:paddingBottom="@dimen/dp_8" android:layout_width="match_parent" android:layout_height="64dp" android:layoutDirection="locale" android:paddingStart="@dimen/dp_12" android:paddingEnd="@dimen/dp_12">
+    <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/color_343434" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/multi_apk_downloaded"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/dp_4">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_icon_container" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <ImageView android:id="@+id/iv_first" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/image_default_apk" android:scaleType="centerCrop"/>
+            <ImageView android:id="@+id/iv_second" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:layout_marginLeft="6dp" android:src="@drawable/image_default_apk" android:scaleType="centerCrop" android:layout_marginStart="6dp"/>
+            <ImageView android:id="@+id/iv_third" android:visibility="gone" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:layout_marginLeft="6dp" android:src="@drawable/image_default_apk" android:scaleType="centerCrop" android:layout_marginStart="6dp"/>
+        </LinearLayout>
+        <TextView android:textSize="14sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_vertical" android:background="@drawable/bg_install_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/dp_60" android:minHeight="@dimen/dp_26" android:text="@string/go"/>
+    </LinearLayout>
+</LinearLayout>

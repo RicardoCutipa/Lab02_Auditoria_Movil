@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <androidx.constraintlayout.utils.widget.ImageFilterView android:layout_gravity="center_horizontal" android:id="@+id/share_icon_view" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="centerCrop" app:round="4dp"/>
+    <TextView android:textSize="12sp" android:textColor="@color/text_secondary_color" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@+id/share_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"/>
+</merge>

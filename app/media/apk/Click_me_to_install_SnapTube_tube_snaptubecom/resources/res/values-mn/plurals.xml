@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 зураг</item>
+        <item quantity="other">%d зураг</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 видео</item>
+        <item quantity="other">%d видео</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">1 ажлыг татаж авч байна...</item>
+        <item quantity="other">%d ажлыг татаж авч байна...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d шинэ мэдэгдэл</item>
+        <item quantity="other">%d шинэ мэдэгдэл</item>
+    </plurals>
+</resources>

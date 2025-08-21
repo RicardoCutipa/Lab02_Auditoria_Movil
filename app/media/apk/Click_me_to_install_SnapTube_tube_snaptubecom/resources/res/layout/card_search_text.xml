@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:background="@color/background_block_normal_color" android:paddingLeft="16dp" android:paddingRight="@dimen/card_standard_spacing" android:layout_width="match_parent" android:layout_height="35dp" android:paddingStart="16dp" android:paddingEnd="@dimen/card_standard_spacing">
+    <TextView android:layout_gravity="center_vertical" android:id="@+id/text" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/hot_query_text_style"/>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/shape_corner_8dp_bg" android:layout_width="300dp" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/header_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/webview_playlist_download_guide" android:scaleType="centerCrop"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/custom_layout" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="20dp">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/icon" android:visibility="gone" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginRight="10dp" android:layout_marginEnd="10dp"/>
+            <TextView android:textSize="18sp" android:textStyle="bold" android:textColor="@color/text_primary_color" android:layout_gravity="center_vertical" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/webview_playlist_guide_title"/>
+        </LinearLayout>
+        <TextView android:textSize="14sp" android:textColor="@color/text_primary_color" android:id="@+id/message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/webview_playlist_guide_description"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,2109 @@
+package androidx.fragment.app;
+
+import android.animation.Animator;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.app.Application;
+import android.content.ComponentCallbacks;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.ContextMenu;
+import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import androidx.activity.result.ActivityResultRegistry;
+import androidx.annotation.AnimRes;
+import androidx.annotation.CallSuper;
+import androidx.annotation.ContentView;
+import androidx.annotation.LayoutRes;
+import androidx.annotation.MainThread;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import androidx.annotation.RestrictTo;
+import androidx.annotation.StringRes;
+import androidx.annotation.UiThread;
+import androidx.core.app.e;
+import androidx.fragment.app.strictmode.FragmentStrictMode;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.SavedStateHandleSupport;
+import androidx.lifecycle.ViewTreeLifecycleOwner;
+import androidx.lifecycle.d;
+import androidx.lifecycle.g;
+import androidx.lifecycle.h;
+import androidx.lifecycle.l;
+import androidx.lifecycle.n;
+import androidx.savedstate.a;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+import o.a14;
+import o.bz4;
+import o.cz4;
+import o.fr6;
+import o.gr6;
+import o.i54;
+import o.j24;
+import o.k6;
+import o.mt8;
+import o.n6;
+import o.nt8;
+import o.o6;
+import o.p6;
+import o.t6;
+import o.tv2;
+import o.u6;
+import o.x71;
+import o.xu8;
+import o.yu8;
+/* loaded from: classes.dex */
+public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuListener, j24, nt8, d, gr6, o6 {
+    static final int ACTIVITY_CREATED = 4;
+    static final int ATTACHED = 0;
+    static final int AWAITING_ENTER_EFFECTS = 6;
+    static final int AWAITING_EXIT_EFFECTS = 3;
+    static final int CREATED = 1;
+    static final int INITIALIZING = -1;
+    static final int RESUMED = 7;
+    static final int STARTED = 5;
+    static final Object USE_DEFAULT_TRANSITION = new Object();
+    static final int VIEW_CREATED = 2;
+    public static final /* synthetic */ int a = 0;
+    boolean mAdded;
+    AnimationInfo mAnimationInfo;
+    Bundle mArguments;
+    int mBackStackNesting;
+    boolean mBeingSaved;
+    private boolean mCalled;
+    @NonNull
+    FragmentManager mChildFragmentManager;
+    ViewGroup mContainer;
+    int mContainerId;
+    @LayoutRes
+    private int mContentLayoutId;
+    n.b mDefaultFactory;
+    boolean mDeferStart;
+    boolean mDetached;
+    int mFragmentId;
+    FragmentManager mFragmentManager;
+    boolean mFromLayout;
+    boolean mHasMenu;
+    boolean mHidden;
+    boolean mHiddenChanged;
+    FragmentHostCallback<?> mHost;
+    boolean mInLayout;
+    boolean mIsCreated;
+    private Boolean mIsPrimaryNavigationFragment;
+    LayoutInflater mLayoutInflater;
+    h mLifecycleRegistry;
+    Lifecycle.State mMaxState;
+    boolean mMenuVisible;
+    private final AtomicInteger mNextLocalRequestCode;
+    private final ArrayList<OnPreAttachedListener> mOnPreAttachedListeners;
+    Fragment mParentFragment;
+    boolean mPerformedCreateView;
+    Runnable mPostponedDurationRunnable;
+    Handler mPostponedHandler;
+    @Nullable
+    @RestrictTo({RestrictTo.Scope.LIBRARY})
+    public String mPreviousWho;
+    boolean mRemoving;
+    boolean mRestored;
+    boolean mRetainInstance;
+    boolean mRetainInstanceChangedWhileDetached;
+    Bundle mSavedFragmentState;
+    private final OnPreAttachedListener mSavedStateAttachListener;
+    fr6 mSavedStateRegistryController;
+    @Nullable
+    Boolean mSavedUserVisibleHint;
+    Bundle mSavedViewRegistryState;
+    SparseArray<Parcelable> mSavedViewState;
+    int mState;
+    String mTag;
+    Fragment mTarget;
+    int mTargetRequestCode;
+    String mTargetWho;
+    boolean mUserVisibleHint;
+    View mView;
+    @Nullable
+    FragmentViewLifecycleOwner mViewLifecycleOwner;
+    cz4 mViewLifecycleOwnerLiveData;
+    @NonNull
+    String mWho;
+
+    /* loaded from: classes.dex */
+    public static class AnimationInfo {
+        Boolean mAllowEnterTransitionOverlap;
+        Boolean mAllowReturnTransitionOverlap;
+        View mAnimatingAway;
+        @AnimRes
+        int mEnterAnim;
+        Object mEnterTransition = null;
+        e mEnterTransitionCallback;
+        boolean mEnterTransitionPostponed;
+        @AnimRes
+        int mExitAnim;
+        Object mExitTransition;
+        e mExitTransitionCallback;
+        View mFocusedView;
+        boolean mIsPop;
+        int mNextTransition;
+        @AnimRes
+        int mPopEnterAnim;
+        @AnimRes
+        int mPopExitAnim;
+        float mPostOnViewCreatedAlpha;
+        Object mReenterTransition;
+        Object mReturnTransition;
+        Object mSharedElementEnterTransition;
+        Object mSharedElementReturnTransition;
+        ArrayList<String> mSharedElementSourceNames;
+        ArrayList<String> mSharedElementTargetNames;
+
+        public AnimationInfo() {
+            Object obj = Fragment.USE_DEFAULT_TRANSITION;
+            this.mReturnTransition = obj;
+            this.mExitTransition = null;
+            this.mReenterTransition = obj;
+            this.mSharedElementEnterTransition = null;
+            this.mSharedElementReturnTransition = obj;
+            this.mEnterTransitionCallback = null;
+            this.mExitTransitionCallback = null;
+            this.mPostOnViewCreatedAlpha = 1.0f;
+            this.mFocusedView = null;
+        }
+    }
+
+    @RequiresApi(19)
+    /* loaded from: classes.dex */
+    public static class Api19Impl {
+        private Api19Impl() {
+        }
+
+        public static void cancelPendingInputEvents(@NonNull View view) {
+            view.cancelPendingInputEvents();
+        }
+    }
+
+    /* loaded from: classes.dex */
+    public static class InstantiationException extends RuntimeException {
+        public InstantiationException(@NonNull String str, @Nullable Exception exc) {
+            super(str, exc);
+        }
+    }
+
+    /* loaded from: classes.dex */
+    public static abstract class OnPreAttachedListener {
+        private OnPreAttachedListener() {
+        }
+
+        public abstract void onPreAttached();
+    }
+
+    public Fragment() {
+        this.mState = -1;
+        this.mWho = UUID.randomUUID().toString();
+        this.mTargetWho = null;
+        this.mIsPrimaryNavigationFragment = null;
+        this.mChildFragmentManager = new FragmentManagerImpl();
+        this.mMenuVisible = true;
+        this.mUserVisibleHint = true;
+        this.mPostponedDurationRunnable = new Runnable() { // from class: androidx.fragment.app.Fragment.1
+            @Override // java.lang.Runnable
+            public void run() {
+                Fragment.this.startPostponedEnterTransition();
+            }
+        };
+        this.mMaxState = Lifecycle.State.RESUMED;
+        this.mViewLifecycleOwnerLiveData = new cz4();
+        this.mNextLocalRequestCode = new AtomicInteger();
+        this.mOnPreAttachedListeners = new ArrayList<>();
+        this.mSavedStateAttachListener = new OnPreAttachedListener() { // from class: androidx.fragment.app.Fragment.2
+            @Override // androidx.fragment.app.Fragment.OnPreAttachedListener
+            public void onPreAttached() {
+                Fragment.this.mSavedStateRegistryController.c();
+                SavedStateHandleSupport.c(Fragment.this);
+            }
+        };
+        initLifecycle();
+    }
+
+    private AnimationInfo ensureAnimationInfo() {
+        if (this.mAnimationInfo == null) {
+            this.mAnimationInfo = new AnimationInfo();
+        }
+        return this.mAnimationInfo;
+    }
+
+    private int getMinimumMaxLifecycleState() {
+        Lifecycle.State state = this.mMaxState;
+        if (state != Lifecycle.State.INITIALIZED && this.mParentFragment != null) {
+            return Math.min(state.ordinal(), this.mParentFragment.getMinimumMaxLifecycleState());
+        }
+        return state.ordinal();
+    }
+
+    private void initLifecycle() {
+        this.mLifecycleRegistry = new h(this);
+        this.mSavedStateRegistryController = fr6.a(this);
+        this.mDefaultFactory = null;
+        if (!this.mOnPreAttachedListeners.contains(this.mSavedStateAttachListener)) {
+            registerOnPreAttachListener(this.mSavedStateAttachListener);
+        }
+    }
+
+    @NonNull
+    @Deprecated
+    public static Fragment instantiate(@NonNull Context context, @NonNull String str) {
+        return instantiate(context, str, null);
+    }
+
+    @NonNull
+    private <I, O> t6 prepareCallInternal(@NonNull final p6 p6Var, @NonNull final tv2 tv2Var, @NonNull final n6 n6Var) {
+        if (this.mState <= 1) {
+            final AtomicReference atomicReference = new AtomicReference();
+            registerOnPreAttachListener(new OnPreAttachedListener() { // from class: androidx.fragment.app.Fragment.9
+                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                {
+                    super();
+                }
+
+                @Override // androidx.fragment.app.Fragment.OnPreAttachedListener
+                public void onPreAttached() {
+                    atomicReference.set(((ActivityResultRegistry) tv2Var.apply(null)).j(Fragment.this.generateActivityResultKey(), Fragment.this, p6Var, n6Var));
+                }
+            });
+            return new t6() { // from class: androidx.fragment.app.Fragment.10
+                @NonNull
+                public p6 getContract() {
+                    return p6Var;
+                }
+
+                @Override // o.t6
+                public void launch(I i, @Nullable k6 k6Var) {
+                    t6 t6Var = (t6) atomicReference.get();
+                    if (t6Var != null) {
+                        t6Var.launch(i, k6Var);
+                        return;
+                    }
+                    throw new IllegalStateException("Operation cannot be started before fragment is in created state");
+                }
+
+                @Override // o.t6
+                public void unregister() {
+                    t6 t6Var = (t6) atomicReference.getAndSet(null);
+                    if (t6Var != null) {
+                        t6Var.unregister();
+                    }
+                }
+            };
+        }
+        throw new IllegalStateException("Fragment " + this + " is attempting to registerForActivityResult after being created. Fragments must call registerForActivityResult() before they are created (i.e. initialization, onAttach(), or onCreate()).");
+    }
+
+    private void registerOnPreAttachListener(@NonNull OnPreAttachedListener onPreAttachedListener) {
+        if (this.mState >= 0) {
+            onPreAttachedListener.onPreAttached();
+        } else {
+            this.mOnPreAttachedListeners.add(onPreAttachedListener);
+        }
+    }
+
+    public void callStartTransitionListener(boolean z) {
+        ViewGroup viewGroup;
+        FragmentManager fragmentManager;
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo != null) {
+            animationInfo.mEnterTransitionPostponed = false;
+        }
+        if (this.mView != null && (viewGroup = this.mContainer) != null && (fragmentManager = this.mFragmentManager) != null) {
+            final SpecialEffectsController orCreateController = SpecialEffectsController.getOrCreateController(viewGroup, fragmentManager);
+            orCreateController.markPostponedState();
+            if (z) {
+                this.mHost.getHandler().post(new Runnable() { // from class: androidx.fragment.app.Fragment.4
+                    @Override // java.lang.Runnable
+                    public void run() {
+                        orCreateController.executePendingOperations();
+                    }
+                });
+            } else {
+                orCreateController.executePendingOperations();
+            }
+            Handler handler = this.mPostponedHandler;
+            if (handler != null) {
+                handler.removeCallbacks(this.mPostponedDurationRunnable);
+                this.mPostponedHandler = null;
+            }
+        }
+    }
+
+    @NonNull
+    public FragmentContainer createFragmentContainer() {
+        return new FragmentContainer() { // from class: androidx.fragment.app.Fragment.5
+            @Override // androidx.fragment.app.FragmentContainer
+            @Nullable
+            public View onFindViewById(int i) {
+                View view = Fragment.this.mView;
+                if (view != null) {
+                    return view.findViewById(i);
+                }
+                throw new IllegalStateException("Fragment " + Fragment.this + " does not have a view");
+            }
+
+            @Override // androidx.fragment.app.FragmentContainer
+            public boolean onHasView() {
+                if (Fragment.this.mView != null) {
+                    return true;
+                }
+                return false;
+            }
+        };
+    }
+
+    public void dump(@NonNull String str, @Nullable FileDescriptor fileDescriptor, @NonNull PrintWriter printWriter, @Nullable String[] strArr) {
+        printWriter.print(str);
+        printWriter.print("mFragmentId=#");
+        printWriter.print(Integer.toHexString(this.mFragmentId));
+        printWriter.print(" mContainerId=#");
+        printWriter.print(Integer.toHexString(this.mContainerId));
+        printWriter.print(" mTag=");
+        printWriter.println(this.mTag);
+        printWriter.print(str);
+        printWriter.print("mState=");
+        printWriter.print(this.mState);
+        printWriter.print(" mWho=");
+        printWriter.print(this.mWho);
+        printWriter.print(" mBackStackNesting=");
+        printWriter.println(this.mBackStackNesting);
+        printWriter.print(str);
+        printWriter.print("mAdded=");
+        printWriter.print(this.mAdded);
+        printWriter.print(" mRemoving=");
+        printWriter.print(this.mRemoving);
+        printWriter.print(" mFromLayout=");
+        printWriter.print(this.mFromLayout);
+        printWriter.print(" mInLayout=");
+        printWriter.println(this.mInLayout);
+        printWriter.print(str);
+        printWriter.print("mHidden=");
+        printWriter.print(this.mHidden);
+        printWriter.print(" mDetached=");
+        printWriter.print(this.mDetached);
+        printWriter.print(" mMenuVisible=");
+        printWriter.print(this.mMenuVisible);
+        printWriter.print(" mHasMenu=");
+        printWriter.println(this.mHasMenu);
+        printWriter.print(str);
+        printWriter.print("mRetainInstance=");
+        printWriter.print(this.mRetainInstance);
+        printWriter.print(" mUserVisibleHint=");
+        printWriter.println(this.mUserVisibleHint);
+        if (this.mFragmentManager != null) {
+            printWriter.print(str);
+            printWriter.print("mFragmentManager=");
+            printWriter.println(this.mFragmentManager);
+        }
+        if (this.mHost != null) {
+            printWriter.print(str);
+            printWriter.print("mHost=");
+            printWriter.println(this.mHost);
+        }
+        if (this.mParentFragment != null) {
+            printWriter.print(str);
+            printWriter.print("mParentFragment=");
+            printWriter.println(this.mParentFragment);
+        }
+        if (this.mArguments != null) {
+            printWriter.print(str);
+            printWriter.print("mArguments=");
+            printWriter.println(this.mArguments);
+        }
+        if (this.mSavedFragmentState != null) {
+            printWriter.print(str);
+            printWriter.print("mSavedFragmentState=");
+            printWriter.println(this.mSavedFragmentState);
+        }
+        if (this.mSavedViewState != null) {
+            printWriter.print(str);
+            printWriter.print("mSavedViewState=");
+            printWriter.println(this.mSavedViewState);
+        }
+        if (this.mSavedViewRegistryState != null) {
+            printWriter.print(str);
+            printWriter.print("mSavedViewRegistryState=");
+            printWriter.println(this.mSavedViewRegistryState);
+        }
+        Fragment targetFragment = getTargetFragment(false);
+        if (targetFragment != null) {
+            printWriter.print(str);
+            printWriter.print("mTarget=");
+            printWriter.print(targetFragment);
+            printWriter.print(" mTargetRequestCode=");
+            printWriter.println(this.mTargetRequestCode);
+        }
+        printWriter.print(str);
+        printWriter.print("mPopDirection=");
+        printWriter.println(getPopDirection());
+        if (getEnterAnim() != 0) {
+            printWriter.print(str);
+            printWriter.print("getEnterAnim=");
+            printWriter.println(getEnterAnim());
+        }
+        if (getExitAnim() != 0) {
+            printWriter.print(str);
+            printWriter.print("getExitAnim=");
+            printWriter.println(getExitAnim());
+        }
+        if (getPopEnterAnim() != 0) {
+            printWriter.print(str);
+            printWriter.print("getPopEnterAnim=");
+            printWriter.println(getPopEnterAnim());
+        }
+        if (getPopExitAnim() != 0) {
+            printWriter.print(str);
+            printWriter.print("getPopExitAnim=");
+            printWriter.println(getPopExitAnim());
+        }
+        if (this.mContainer != null) {
+            printWriter.print(str);
+            printWriter.print("mContainer=");
+            printWriter.println(this.mContainer);
+        }
+        if (this.mView != null) {
+            printWriter.print(str);
+            printWriter.print("mView=");
+            printWriter.println(this.mView);
+        }
+        if (getAnimatingAway() != null) {
+            printWriter.print(str);
+            printWriter.print("mAnimatingAway=");
+            printWriter.println(getAnimatingAway());
+        }
+        if (getContext() != null) {
+            i54.c(this).b(str, fileDescriptor, printWriter, strArr);
+        }
+        printWriter.print(str);
+        printWriter.println("Child " + this.mChildFragmentManager + ":");
+        FragmentManager fragmentManager = this.mChildFragmentManager;
+        fragmentManager.dump(str + "  ", fileDescriptor, printWriter, strArr);
+    }
+
+    public final boolean equals(@Nullable Object obj) {
+        return super.equals(obj);
+    }
+
+    @Nullable
+    public Fragment findFragmentByWho(@NonNull String str) {
+        if (str.equals(this.mWho)) {
+            return this;
+        }
+        return this.mChildFragmentManager.findFragmentByWho(str);
+    }
+
+    @NonNull
+    public String generateActivityResultKey() {
+        return "fragment_" + this.mWho + "_rq#" + this.mNextLocalRequestCode.getAndIncrement();
+    }
+
+    @Nullable
+    public final FragmentActivity getActivity() {
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        if (fragmentHostCallback == null) {
+            return null;
+        }
+        return (FragmentActivity) fragmentHostCallback.getActivity();
+    }
+
+    public boolean getAllowEnterTransitionOverlap() {
+        Boolean bool;
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo != null && (bool = animationInfo.mAllowEnterTransitionOverlap) != null) {
+            return bool.booleanValue();
+        }
+        return true;
+    }
+
+    public boolean getAllowReturnTransitionOverlap() {
+        Boolean bool;
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo != null && (bool = animationInfo.mAllowReturnTransitionOverlap) != null) {
+            return bool.booleanValue();
+        }
+        return true;
+    }
+
+    public View getAnimatingAway() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        return animationInfo.mAnimatingAway;
+    }
+
+    @Nullable
+    public final Bundle getArguments() {
+        return this.mArguments;
+    }
+
+    @NonNull
+    public final FragmentManager getChildFragmentManager() {
+        if (this.mHost != null) {
+            return this.mChildFragmentManager;
+        }
+        throw new IllegalStateException("Fragment " + this + " has not been attached yet.");
+    }
+
+    @Nullable
+    public Context getContext() {
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        if (fragmentHostCallback == null) {
+            return null;
+        }
+        return fragmentHostCallback.getContext();
+    }
+
+    @Override // androidx.lifecycle.d
+    @NonNull
+    @CallSuper
+    public x71 getDefaultViewModelCreationExtras() {
+        Application application;
+        Context applicationContext = requireContext().getApplicationContext();
+        while (true) {
+            if (applicationContext instanceof ContextWrapper) {
+                if (applicationContext instanceof Application) {
+                    application = (Application) applicationContext;
+                    break;
+                }
+                applicationContext = ((ContextWrapper) applicationContext).getBaseContext();
+            } else {
+                application = null;
+                break;
+            }
+        }
+        if (application == null && FragmentManager.isLoggingEnabled(3)) {
+            Log.d(FragmentManager.TAG, "Could not find Application instance from Context " + requireContext().getApplicationContext() + ", you will not be able to use AndroidViewModel with the default ViewModelProvider.Factory");
+        }
+        bz4 bz4Var = new bz4();
+        if (application != null) {
+            bz4Var.c(n.a.g, application);
+        }
+        bz4Var.c(SavedStateHandleSupport.a, this);
+        bz4Var.c(SavedStateHandleSupport.b, this);
+        if (getArguments() != null) {
+            bz4Var.c(SavedStateHandleSupport.c, getArguments());
+        }
+        return bz4Var;
+    }
+
+    @Override // androidx.lifecycle.d
+    @NonNull
+    public n.b getDefaultViewModelProviderFactory() {
+        Application application;
+        if (this.mFragmentManager != null) {
+            if (this.mDefaultFactory == null) {
+                Context applicationContext = requireContext().getApplicationContext();
+                while (true) {
+                    if (applicationContext instanceof ContextWrapper) {
+                        if (applicationContext instanceof Application) {
+                            application = (Application) applicationContext;
+                            break;
+                        }
+                        applicationContext = ((ContextWrapper) applicationContext).getBaseContext();
+                    } else {
+                        application = null;
+                        break;
+                    }
+                }
+                if (application == null && FragmentManager.isLoggingEnabled(3)) {
+                    Log.d(FragmentManager.TAG, "Could not find Application instance from Context " + requireContext().getApplicationContext() + ", you will need CreationExtras to use AndroidViewModel with the default ViewModelProvider.Factory");
+                }
+                this.mDefaultFactory = new l(application, this, getArguments());
+            }
+            return this.mDefaultFactory;
+        }
+        throw new IllegalStateException("Can't access ViewModels from detached fragment");
+    }
+
+    @AnimRes
+    public int getEnterAnim() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return 0;
+        }
+        return animationInfo.mEnterAnim;
+    }
+
+    @Nullable
+    public Object getEnterTransition() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        return animationInfo.mEnterTransition;
+    }
+
+    public e getEnterTransitionCallback() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        return animationInfo.mEnterTransitionCallback;
+    }
+
+    @AnimRes
+    public int getExitAnim() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return 0;
+        }
+        return animationInfo.mExitAnim;
+    }
+
+    @Nullable
+    public Object getExitTransition() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        return animationInfo.mExitTransition;
+    }
+
+    public e getExitTransitionCallback() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        return animationInfo.mExitTransitionCallback;
+    }
+
+    public View getFocusedView() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        return animationInfo.mFocusedView;
+    }
+
+    @Nullable
+    @Deprecated
+    public final FragmentManager getFragmentManager() {
+        return this.mFragmentManager;
+    }
+
+    @Nullable
+    public final Object getHost() {
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        if (fragmentHostCallback == null) {
+            return null;
+        }
+        return fragmentHostCallback.onGetHost();
+    }
+
+    public final int getId() {
+        return this.mFragmentId;
+    }
+
+    @NonNull
+    public final LayoutInflater getLayoutInflater() {
+        LayoutInflater layoutInflater = this.mLayoutInflater;
+        return layoutInflater == null ? performGetLayoutInflater(null) : layoutInflater;
+    }
+
+    @Override // o.j24
+    @NonNull
+    public Lifecycle getLifecycle() {
+        return this.mLifecycleRegistry;
+    }
+
+    @NonNull
+    @Deprecated
+    public i54 getLoaderManager() {
+        return i54.c(this);
+    }
+
+    public int getNextTransition() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return 0;
+        }
+        return animationInfo.mNextTransition;
+    }
+
+    @Nullable
+    public final Fragment getParentFragment() {
+        return this.mParentFragment;
+    }
+
+    @NonNull
+    public final FragmentManager getParentFragmentManager() {
+        FragmentManager fragmentManager = this.mFragmentManager;
+        if (fragmentManager != null) {
+            return fragmentManager;
+        }
+        throw new IllegalStateException("Fragment " + this + " not associated with a fragment manager.");
+    }
+
+    public boolean getPopDirection() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return false;
+        }
+        return animationInfo.mIsPop;
+    }
+
+    @AnimRes
+    public int getPopEnterAnim() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return 0;
+        }
+        return animationInfo.mPopEnterAnim;
+    }
+
+    @AnimRes
+    public int getPopExitAnim() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return 0;
+        }
+        return animationInfo.mPopExitAnim;
+    }
+
+    public float getPostOnViewCreatedAlpha() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return 1.0f;
+        }
+        return animationInfo.mPostOnViewCreatedAlpha;
+    }
+
+    @Nullable
+    public Object getReenterTransition() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        Object obj = animationInfo.mReenterTransition;
+        if (obj == USE_DEFAULT_TRANSITION) {
+            return getExitTransition();
+        }
+        return obj;
+    }
+
+    @NonNull
+    public final Resources getResources() {
+        return requireContext().getResources();
+    }
+
+    @Deprecated
+    public final boolean getRetainInstance() {
+        FragmentStrictMode.onGetRetainInstanceUsage(this);
+        return this.mRetainInstance;
+    }
+
+    @Nullable
+    public Object getReturnTransition() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        Object obj = animationInfo.mReturnTransition;
+        if (obj == USE_DEFAULT_TRANSITION) {
+            return getEnterTransition();
+        }
+        return obj;
+    }
+
+    @Override // o.gr6
+    @NonNull
+    public final a getSavedStateRegistry() {
+        return this.mSavedStateRegistryController.b();
+    }
+
+    @Nullable
+    public Object getSharedElementEnterTransition() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        return animationInfo.mSharedElementEnterTransition;
+    }
+
+    @Nullable
+    public Object getSharedElementReturnTransition() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return null;
+        }
+        Object obj = animationInfo.mSharedElementReturnTransition;
+        if (obj == USE_DEFAULT_TRANSITION) {
+            return getSharedElementEnterTransition();
+        }
+        return obj;
+    }
+
+    @NonNull
+    public ArrayList<String> getSharedElementSourceNames() {
+        ArrayList<String> arrayList;
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo != null && (arrayList = animationInfo.mSharedElementSourceNames) != null) {
+            return arrayList;
+        }
+        return new ArrayList<>();
+    }
+
+    @NonNull
+    public ArrayList<String> getSharedElementTargetNames() {
+        ArrayList<String> arrayList;
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo != null && (arrayList = animationInfo.mSharedElementTargetNames) != null) {
+            return arrayList;
+        }
+        return new ArrayList<>();
+    }
+
+    @NonNull
+    public final String getString(@StringRes int i) {
+        return getResources().getString(i);
+    }
+
+    @Nullable
+    public final String getTag() {
+        return this.mTag;
+    }
+
+    @Nullable
+    @Deprecated
+    public final Fragment getTargetFragment() {
+        return getTargetFragment(true);
+    }
+
+    @Deprecated
+    public final int getTargetRequestCode() {
+        FragmentStrictMode.onGetTargetFragmentRequestCodeUsage(this);
+        return this.mTargetRequestCode;
+    }
+
+    @NonNull
+    public final CharSequence getText(@StringRes int i) {
+        return getResources().getText(i);
+    }
+
+    @Deprecated
+    public boolean getUserVisibleHint() {
+        return this.mUserVisibleHint;
+    }
+
+    @Nullable
+    public View getView() {
+        return this.mView;
+    }
+
+    @NonNull
+    @MainThread
+    public j24 getViewLifecycleOwner() {
+        FragmentViewLifecycleOwner fragmentViewLifecycleOwner = this.mViewLifecycleOwner;
+        if (fragmentViewLifecycleOwner != null) {
+            return fragmentViewLifecycleOwner;
+        }
+        throw new IllegalStateException("Can't access the Fragment View's LifecycleOwner when getView() is null i.e., before onCreateView() or after onDestroyView()");
+    }
+
+    @NonNull
+    public LiveData getViewLifecycleOwnerLiveData() {
+        return this.mViewLifecycleOwnerLiveData;
+    }
+
+    @Override // o.nt8
+    @NonNull
+    public mt8 getViewModelStore() {
+        if (this.mFragmentManager != null) {
+            if (getMinimumMaxLifecycleState() != Lifecycle.State.INITIALIZED.ordinal()) {
+                return this.mFragmentManager.getViewModelStore(this);
+            }
+            throw new IllegalStateException("Calling getViewModelStore() before a Fragment reaches onCreate() when using setMaxLifecycle(INITIALIZED) is not supported");
+        }
+        throw new IllegalStateException("Can't access ViewModels from detached fragment");
+    }
+
+    @SuppressLint({"KotlinPropertyAccess"})
+    @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
+    public final boolean hasOptionsMenu() {
+        return this.mHasMenu;
+    }
+
+    public final int hashCode() {
+        return super.hashCode();
+    }
+
+    public void initState() {
+        initLifecycle();
+        this.mPreviousWho = this.mWho;
+        this.mWho = UUID.randomUUID().toString();
+        this.mAdded = false;
+        this.mRemoving = false;
+        this.mFromLayout = false;
+        this.mInLayout = false;
+        this.mRestored = false;
+        this.mBackStackNesting = 0;
+        this.mFragmentManager = null;
+        this.mChildFragmentManager = new FragmentManagerImpl();
+        this.mHost = null;
+        this.mFragmentId = 0;
+        this.mContainerId = 0;
+        this.mTag = null;
+        this.mHidden = false;
+        this.mDetached = false;
+    }
+
+    public final boolean isAdded() {
+        if (this.mHost != null && this.mAdded) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean isDetached() {
+        return this.mDetached;
+    }
+
+    public final boolean isHidden() {
+        FragmentManager fragmentManager;
+        if (!this.mHidden && ((fragmentManager = this.mFragmentManager) == null || !fragmentManager.isParentHidden(this.mParentFragment))) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean isInBackStack() {
+        if (this.mBackStackNesting > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean isInLayout() {
+        return this.mInLayout;
+    }
+
+    @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
+    public final boolean isMenuVisible() {
+        FragmentManager fragmentManager;
+        if (this.mMenuVisible && ((fragmentManager = this.mFragmentManager) == null || fragmentManager.isParentMenuVisible(this.mParentFragment))) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isPostponed() {
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        if (animationInfo == null) {
+            return false;
+        }
+        return animationInfo.mEnterTransitionPostponed;
+    }
+
+    public final boolean isRemoving() {
+        return this.mRemoving;
+    }
+
+    public final boolean isResumed() {
+        if (this.mState >= 7) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean isStateSaved() {
+        FragmentManager fragmentManager = this.mFragmentManager;
+        if (fragmentManager == null) {
+            return false;
+        }
+        return fragmentManager.isStateSaved();
+    }
+
+    public final boolean isVisible() {
+        View view;
+        if (isAdded() && !isHidden() && (view = this.mView) != null && view.getWindowToken() != null && this.mView.getVisibility() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public void noteStateNotSaved() {
+        this.mChildFragmentManager.noteStateNotSaved();
+    }
+
+    @CallSuper
+    @MainThread
+    @Deprecated
+    public void onActivityCreated(@Nullable Bundle bundle) {
+        this.mCalled = true;
+    }
+
+    @Deprecated
+    public void onActivityResult(int i, int i2, @Nullable Intent intent) {
+        if (FragmentManager.isLoggingEnabled(2)) {
+            Log.v(FragmentManager.TAG, "Fragment " + this + " received the following in onActivityResult(): requestCode: " + i + " resultCode: " + i2 + " data: " + intent);
+        }
+    }
+
+    @CallSuper
+    @MainThread
+    public void onAttach(@NonNull Context context) {
+        this.mCalled = true;
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        Activity activity = fragmentHostCallback == null ? null : fragmentHostCallback.getActivity();
+        if (activity != null) {
+            this.mCalled = false;
+            onAttach(activity);
+        }
+    }
+
+    @MainThread
+    @Deprecated
+    public void onAttachFragment(@NonNull Fragment fragment) {
+    }
+
+    @Override // android.content.ComponentCallbacks
+    @CallSuper
+    public void onConfigurationChanged(@NonNull Configuration configuration) {
+        this.mCalled = true;
+    }
+
+    @MainThread
+    public boolean onContextItemSelected(@NonNull MenuItem menuItem) {
+        return false;
+    }
+
+    @CallSuper
+    @MainThread
+    public void onCreate(@Nullable Bundle bundle) {
+        this.mCalled = true;
+        restoreChildFragmentState(bundle);
+        if (!this.mChildFragmentManager.isStateAtLeast(1)) {
+            this.mChildFragmentManager.dispatchCreate();
+        }
+    }
+
+    @Nullable
+    @MainThread
+    public Animation onCreateAnimation(int i, boolean z, int i2) {
+        return null;
+    }
+
+    @Nullable
+    @MainThread
+    public Animator onCreateAnimator(int i, boolean z, int i2) {
+        return null;
+    }
+
+    @Override // android.view.View.OnCreateContextMenuListener
+    @MainThread
+    public void onCreateContextMenu(@NonNull ContextMenu contextMenu, @NonNull View view, @Nullable ContextMenu.ContextMenuInfo contextMenuInfo) {
+        requireActivity().onCreateContextMenu(contextMenu, view, contextMenuInfo);
+    }
+
+    @MainThread
+    @Deprecated
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
+    }
+
+    @Nullable
+    @MainThread
+    public View onCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
+        int i = this.mContentLayoutId;
+        if (i != 0) {
+            return layoutInflater.inflate(i, viewGroup, false);
+        }
+        return null;
+    }
+
+    @CallSuper
+    @MainThread
+    public void onDestroy() {
+        this.mCalled = true;
+    }
+
+    @MainThread
+    @Deprecated
+    public void onDestroyOptionsMenu() {
+    }
+
+    @CallSuper
+    @MainThread
+    public void onDestroyView() {
+        this.mCalled = true;
+    }
+
+    @CallSuper
+    @MainThread
+    public void onDetach() {
+        this.mCalled = true;
+    }
+
+    @NonNull
+    public LayoutInflater onGetLayoutInflater(@Nullable Bundle bundle) {
+        return getLayoutInflater(bundle);
+    }
+
+    @MainThread
+    public void onHiddenChanged(boolean z) {
+    }
+
+    @CallSuper
+    @UiThread
+    public void onInflate(@NonNull Context context, @NonNull AttributeSet attributeSet, @Nullable Bundle bundle) {
+        this.mCalled = true;
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        Activity activity = fragmentHostCallback == null ? null : fragmentHostCallback.getActivity();
+        if (activity != null) {
+            this.mCalled = false;
+            onInflate(activity, attributeSet, bundle);
+        }
+    }
+
+    @Override // android.content.ComponentCallbacks
+    @CallSuper
+    @MainThread
+    public void onLowMemory() {
+        this.mCalled = true;
+    }
+
+    public void onMultiWindowModeChanged(boolean z) {
+    }
+
+    @MainThread
+    @Deprecated
+    public boolean onOptionsItemSelected(@NonNull MenuItem menuItem) {
+        return false;
+    }
+
+    @MainThread
+    @Deprecated
+    public void onOptionsMenuClosed(@NonNull Menu menu) {
+    }
+
+    @CallSuper
+    @MainThread
+    public void onPause() {
+        this.mCalled = true;
+    }
+
+    public void onPictureInPictureModeChanged(boolean z) {
+    }
+
+    @MainThread
+    @Deprecated
+    public void onPrepareOptionsMenu(@NonNull Menu menu) {
+    }
+
+    @MainThread
+    public void onPrimaryNavigationFragmentChanged(boolean z) {
+    }
+
+    @Deprecated
+    public void onRequestPermissionsResult(int i, @NonNull String[] strArr, @NonNull int[] iArr) {
+    }
+
+    @CallSuper
+    @MainThread
+    public void onResume() {
+        this.mCalled = true;
+    }
+
+    @MainThread
+    public void onSaveInstanceState(@NonNull Bundle bundle) {
+    }
+
+    @CallSuper
+    @MainThread
+    public void onStart() {
+        this.mCalled = true;
+    }
+
+    @CallSuper
+    @MainThread
+    public void onStop() {
+        this.mCalled = true;
+    }
+
+    @MainThread
+    public void onViewCreated(@NonNull View view, @Nullable Bundle bundle) {
+    }
+
+    @CallSuper
+    @MainThread
+    public void onViewStateRestored(@Nullable Bundle bundle) {
+        this.mCalled = true;
+    }
+
+    public void performActivityCreated(Bundle bundle) {
+        this.mChildFragmentManager.noteStateNotSaved();
+        this.mState = 3;
+        this.mCalled = false;
+        onActivityCreated(bundle);
+        if (this.mCalled) {
+            restoreViewState();
+            this.mChildFragmentManager.dispatchActivityCreated();
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onActivityCreated()");
+    }
+
+    public void performAttach() {
+        Iterator<OnPreAttachedListener> it2 = this.mOnPreAttachedListeners.iterator();
+        while (it2.hasNext()) {
+            it2.next().onPreAttached();
+        }
+        this.mOnPreAttachedListeners.clear();
+        this.mChildFragmentManager.attachController(this.mHost, createFragmentContainer(), this);
+        this.mState = 0;
+        this.mCalled = false;
+        onAttach(this.mHost.getContext());
+        if (this.mCalled) {
+            this.mFragmentManager.dispatchOnAttachFragment(this);
+            this.mChildFragmentManager.dispatchAttach();
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onAttach()");
+    }
+
+    public void performConfigurationChanged(@NonNull Configuration configuration) {
+        onConfigurationChanged(configuration);
+    }
+
+    public boolean performContextItemSelected(@NonNull MenuItem menuItem) {
+        if (!this.mHidden) {
+            if (onContextItemSelected(menuItem)) {
+                return true;
+            }
+            return this.mChildFragmentManager.dispatchContextItemSelected(menuItem);
+        }
+        return false;
+    }
+
+    public void performCreate(Bundle bundle) {
+        this.mChildFragmentManager.noteStateNotSaved();
+        this.mState = 1;
+        this.mCalled = false;
+        this.mLifecycleRegistry.a(new g() { // from class: androidx.fragment.app.Fragment.6
+            @Override // androidx.lifecycle.g
+            public void onStateChanged(@NonNull j24 j24Var, @NonNull Lifecycle.Event event) {
+                View view;
+                if (event == Lifecycle.Event.ON_STOP && (view = Fragment.this.mView) != null) {
+                    Api19Impl.cancelPendingInputEvents(view);
+                }
+            }
+        });
+        this.mSavedStateRegistryController.d(bundle);
+        onCreate(bundle);
+        this.mIsCreated = true;
+        if (this.mCalled) {
+            this.mLifecycleRegistry.i(Lifecycle.Event.ON_CREATE);
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onCreate()");
+    }
+
+    public boolean performCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
+        boolean z = false;
+        if (this.mHidden) {
+            return false;
+        }
+        if (this.mHasMenu && this.mMenuVisible) {
+            onCreateOptionsMenu(menu, menuInflater);
+            z = true;
+        }
+        return z | this.mChildFragmentManager.dispatchCreateOptionsMenu(menu, menuInflater);
+    }
+
+    public void performCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
+        this.mChildFragmentManager.noteStateNotSaved();
+        this.mPerformedCreateView = true;
+        this.mViewLifecycleOwner = new FragmentViewLifecycleOwner(this, getViewModelStore());
+        View onCreateView = onCreateView(layoutInflater, viewGroup, bundle);
+        this.mView = onCreateView;
+        if (onCreateView != null) {
+            this.mViewLifecycleOwner.initialize();
+            ViewTreeLifecycleOwner.b(this.mView, this.mViewLifecycleOwner);
+            yu8.a(this.mView, this.mViewLifecycleOwner);
+            xu8.a(this.mView, this.mViewLifecycleOwner);
+            this.mViewLifecycleOwnerLiveData.p(this.mViewLifecycleOwner);
+        } else if (!this.mViewLifecycleOwner.isInitialized()) {
+            this.mViewLifecycleOwner = null;
+        } else {
+            throw new IllegalStateException("Called getViewLifecycleOwner() but onCreateView() returned null");
+        }
+    }
+
+    public void performDestroy() {
+        this.mChildFragmentManager.dispatchDestroy();
+        this.mLifecycleRegistry.i(Lifecycle.Event.ON_DESTROY);
+        this.mState = 0;
+        this.mCalled = false;
+        this.mIsCreated = false;
+        onDestroy();
+        if (this.mCalled) {
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onDestroy()");
+    }
+
+    public void performDestroyView() {
+        this.mChildFragmentManager.dispatchDestroyView();
+        if (this.mView != null && this.mViewLifecycleOwner.getLifecycle().b().isAtLeast(Lifecycle.State.CREATED)) {
+            this.mViewLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY);
+        }
+        this.mState = 1;
+        this.mCalled = false;
+        onDestroyView();
+        if (this.mCalled) {
+            i54.c(this).e();
+            this.mPerformedCreateView = false;
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onDestroyView()");
+    }
+
+    public void performDetach() {
+        this.mState = -1;
+        this.mCalled = false;
+        onDetach();
+        this.mLayoutInflater = null;
+        if (this.mCalled) {
+            if (!this.mChildFragmentManager.isDestroyed()) {
+                this.mChildFragmentManager.dispatchDestroy();
+                this.mChildFragmentManager = new FragmentManagerImpl();
+                return;
+            }
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onDetach()");
+    }
+
+    @NonNull
+    public LayoutInflater performGetLayoutInflater(@Nullable Bundle bundle) {
+        LayoutInflater onGetLayoutInflater = onGetLayoutInflater(bundle);
+        this.mLayoutInflater = onGetLayoutInflater;
+        return onGetLayoutInflater;
+    }
+
+    public void performLowMemory() {
+        onLowMemory();
+    }
+
+    public void performMultiWindowModeChanged(boolean z) {
+        onMultiWindowModeChanged(z);
+    }
+
+    public boolean performOptionsItemSelected(@NonNull MenuItem menuItem) {
+        if (!this.mHidden) {
+            if (this.mHasMenu && this.mMenuVisible && onOptionsItemSelected(menuItem)) {
+                return true;
+            }
+            return this.mChildFragmentManager.dispatchOptionsItemSelected(menuItem);
+        }
+        return false;
+    }
+
+    public void performOptionsMenuClosed(@NonNull Menu menu) {
+        if (!this.mHidden) {
+            if (this.mHasMenu && this.mMenuVisible) {
+                onOptionsMenuClosed(menu);
+            }
+            this.mChildFragmentManager.dispatchOptionsMenuClosed(menu);
+        }
+    }
+
+    public void performPause() {
+        this.mChildFragmentManager.dispatchPause();
+        if (this.mView != null) {
+            this.mViewLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE);
+        }
+        this.mLifecycleRegistry.i(Lifecycle.Event.ON_PAUSE);
+        this.mState = 6;
+        this.mCalled = false;
+        onPause();
+        if (this.mCalled) {
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onPause()");
+    }
+
+    public void performPictureInPictureModeChanged(boolean z) {
+        onPictureInPictureModeChanged(z);
+    }
+
+    public boolean performPrepareOptionsMenu(@NonNull Menu menu) {
+        boolean z = false;
+        if (this.mHidden) {
+            return false;
+        }
+        if (this.mHasMenu && this.mMenuVisible) {
+            onPrepareOptionsMenu(menu);
+            z = true;
+        }
+        return z | this.mChildFragmentManager.dispatchPrepareOptionsMenu(menu);
+    }
+
+    public void performPrimaryNavigationFragmentChanged() {
+        boolean isPrimaryNavigation = this.mFragmentManager.isPrimaryNavigation(this);
+        Boolean bool = this.mIsPrimaryNavigationFragment;
+        if (bool == null || bool.booleanValue() != isPrimaryNavigation) {
+            this.mIsPrimaryNavigationFragment = Boolean.valueOf(isPrimaryNavigation);
+            onPrimaryNavigationFragmentChanged(isPrimaryNavigation);
+            this.mChildFragmentManager.dispatchPrimaryNavigationFragmentChanged();
+        }
+    }
+
+    public void performResume() {
+        this.mChildFragmentManager.noteStateNotSaved();
+        this.mChildFragmentManager.execPendingActions(true);
+        this.mState = 7;
+        this.mCalled = false;
+        onResume();
+        if (this.mCalled) {
+            h hVar = this.mLifecycleRegistry;
+            Lifecycle.Event event = Lifecycle.Event.ON_RESUME;
+            hVar.i(event);
+            if (this.mView != null) {
+                this.mViewLifecycleOwner.handleLifecycleEvent(event);
+            }
+            this.mChildFragmentManager.dispatchResume();
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onResume()");
+    }
+
+    public void performSaveInstanceState(Bundle bundle) {
+        onSaveInstanceState(bundle);
+        this.mSavedStateRegistryController.e(bundle);
+        Bundle lambda$attachController$4 = this.mChildFragmentManager.lambda$attachController$4();
+        if (lambda$attachController$4 != null) {
+            bundle.putParcelable("android:support:fragments", lambda$attachController$4);
+        }
+    }
+
+    public void performStart() {
+        this.mChildFragmentManager.noteStateNotSaved();
+        this.mChildFragmentManager.execPendingActions(true);
+        this.mState = 5;
+        this.mCalled = false;
+        onStart();
+        if (this.mCalled) {
+            h hVar = this.mLifecycleRegistry;
+            Lifecycle.Event event = Lifecycle.Event.ON_START;
+            hVar.i(event);
+            if (this.mView != null) {
+                this.mViewLifecycleOwner.handleLifecycleEvent(event);
+            }
+            this.mChildFragmentManager.dispatchStart();
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onStart()");
+    }
+
+    public void performStop() {
+        this.mChildFragmentManager.dispatchStop();
+        if (this.mView != null) {
+            this.mViewLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_STOP);
+        }
+        this.mLifecycleRegistry.i(Lifecycle.Event.ON_STOP);
+        this.mState = 4;
+        this.mCalled = false;
+        onStop();
+        if (this.mCalled) {
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onStop()");
+    }
+
+    public void performViewCreated() {
+        onViewCreated(this.mView, this.mSavedFragmentState);
+        this.mChildFragmentManager.dispatchViewCreated();
+    }
+
+    public void postponeEnterTransition() {
+        ensureAnimationInfo().mEnterTransitionPostponed = true;
+    }
+
+    @Override // o.o6
+    @NonNull
+    @MainThread
+    public final <I, O> t6 registerForActivityResult(@NonNull p6 p6Var, @NonNull n6 n6Var) {
+        return prepareCallInternal(p6Var, new tv2() { // from class: androidx.fragment.app.Fragment.7
+            @Override // o.tv2
+            public ActivityResultRegistry apply(Void r3) {
+                Fragment fragment = Fragment.this;
+                FragmentHostCallback<?> fragmentHostCallback = fragment.mHost;
+                if (fragmentHostCallback instanceof u6) {
+                    return ((u6) fragmentHostCallback).getActivityResultRegistry();
+                }
+                return fragment.requireActivity().getActivityResultRegistry();
+            }
+        }, n6Var);
+    }
+
+    public void registerForContextMenu(@NonNull View view) {
+        view.setOnCreateContextMenuListener(this);
+    }
+
+    @Deprecated
+    public final void requestPermissions(@NonNull String[] strArr, int i) {
+        if (this.mHost != null) {
+            getParentFragmentManager().launchRequestPermissions(this, strArr, i);
+            return;
+        }
+        throw new IllegalStateException("Fragment " + this + " not attached to Activity");
+    }
+
+    @NonNull
+    public final FragmentActivity requireActivity() {
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            return activity;
+        }
+        throw new IllegalStateException("Fragment " + this + " not attached to an activity.");
+    }
+
+    @NonNull
+    public final Bundle requireArguments() {
+        Bundle arguments = getArguments();
+        if (arguments != null) {
+            return arguments;
+        }
+        throw new IllegalStateException("Fragment " + this + " does not have any arguments.");
+    }
+
+    @NonNull
+    public final Context requireContext() {
+        Context context = getContext();
+        if (context != null) {
+            return context;
+        }
+        throw new IllegalStateException("Fragment " + this + " not attached to a context.");
+    }
+
+    @NonNull
+    @Deprecated
+    public final FragmentManager requireFragmentManager() {
+        return getParentFragmentManager();
+    }
+
+    @NonNull
+    public final Object requireHost() {
+        Object host = getHost();
+        if (host != null) {
+            return host;
+        }
+        throw new IllegalStateException("Fragment " + this + " not attached to a host.");
+    }
+
+    @NonNull
+    public final Fragment requireParentFragment() {
+        Fragment parentFragment = getParentFragment();
+        if (parentFragment == null) {
+            if (getContext() == null) {
+                throw new IllegalStateException("Fragment " + this + " is not attached to any Fragment or host");
+            }
+            throw new IllegalStateException("Fragment " + this + " is not a child Fragment, it is directly attached to " + getContext());
+        }
+        return parentFragment;
+    }
+
+    @NonNull
+    public final View requireView() {
+        View view = getView();
+        if (view != null) {
+            return view;
+        }
+        throw new IllegalStateException("Fragment " + this + " did not return a View from onCreateView() or this was called before onCreateView().");
+    }
+
+    public void restoreChildFragmentState(@Nullable Bundle bundle) {
+        Parcelable parcelable;
+        if (bundle != null && (parcelable = bundle.getParcelable("android:support:fragments")) != null) {
+            this.mChildFragmentManager.restoreSaveStateInternal(parcelable);
+            this.mChildFragmentManager.dispatchCreate();
+        }
+    }
+
+    public final void restoreViewState(Bundle bundle) {
+        SparseArray<Parcelable> sparseArray = this.mSavedViewState;
+        if (sparseArray != null) {
+            this.mView.restoreHierarchyState(sparseArray);
+            this.mSavedViewState = null;
+        }
+        if (this.mView != null) {
+            this.mViewLifecycleOwner.performRestore(this.mSavedViewRegistryState);
+            this.mSavedViewRegistryState = null;
+        }
+        this.mCalled = false;
+        onViewStateRestored(bundle);
+        if (this.mCalled) {
+            if (this.mView != null) {
+                this.mViewLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_CREATE);
+                return;
+            }
+            return;
+        }
+        throw new SuperNotCalledException("Fragment " + this + " did not call through to super.onViewStateRestored()");
+    }
+
+    public void setAllowEnterTransitionOverlap(boolean z) {
+        ensureAnimationInfo().mAllowEnterTransitionOverlap = Boolean.valueOf(z);
+    }
+
+    public void setAllowReturnTransitionOverlap(boolean z) {
+        ensureAnimationInfo().mAllowReturnTransitionOverlap = Boolean.valueOf(z);
+    }
+
+    public void setAnimations(@AnimRes int i, @AnimRes int i2, @AnimRes int i3, @AnimRes int i4) {
+        if (this.mAnimationInfo == null && i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
+            return;
+        }
+        ensureAnimationInfo().mEnterAnim = i;
+        ensureAnimationInfo().mExitAnim = i2;
+        ensureAnimationInfo().mPopEnterAnim = i3;
+        ensureAnimationInfo().mPopExitAnim = i4;
+    }
+
+    public void setArguments(@Nullable Bundle bundle) {
+        if (this.mFragmentManager != null && isStateSaved()) {
+            throw new IllegalStateException("Fragment already added and state has been saved");
+        }
+        this.mArguments = bundle;
+    }
+
+    public void setEnterSharedElementCallback(@Nullable e eVar) {
+        ensureAnimationInfo().mEnterTransitionCallback = eVar;
+    }
+
+    public void setEnterTransition(@Nullable Object obj) {
+        ensureAnimationInfo().mEnterTransition = obj;
+    }
+
+    public void setExitSharedElementCallback(@Nullable e eVar) {
+        ensureAnimationInfo().mExitTransitionCallback = eVar;
+    }
+
+    public void setExitTransition(@Nullable Object obj) {
+        ensureAnimationInfo().mExitTransition = obj;
+    }
+
+    public void setFocusedView(View view) {
+        ensureAnimationInfo().mFocusedView = view;
+    }
+
+    @Deprecated
+    public void setHasOptionsMenu(boolean z) {
+        if (this.mHasMenu != z) {
+            this.mHasMenu = z;
+            if (isAdded() && !isHidden()) {
+                this.mHost.onSupportInvalidateOptionsMenu();
+            }
+        }
+    }
+
+    public void setInitialSavedState(@Nullable SavedState savedState) {
+        if (this.mFragmentManager == null) {
+            this.mSavedFragmentState = (savedState == null || (r2 = savedState.mState) == null) ? null : null;
+            return;
+        }
+        throw new IllegalStateException("Fragment already added");
+    }
+
+    public void setMenuVisibility(boolean z) {
+        if (this.mMenuVisible != z) {
+            this.mMenuVisible = z;
+            if (this.mHasMenu && isAdded() && !isHidden()) {
+                this.mHost.onSupportInvalidateOptionsMenu();
+            }
+        }
+    }
+
+    public void setNextTransition(int i) {
+        if (this.mAnimationInfo == null && i == 0) {
+            return;
+        }
+        ensureAnimationInfo();
+        this.mAnimationInfo.mNextTransition = i;
+    }
+
+    public void setPopDirection(boolean z) {
+        if (this.mAnimationInfo == null) {
+            return;
+        }
+        ensureAnimationInfo().mIsPop = z;
+    }
+
+    public void setPostOnViewCreatedAlpha(float f) {
+        ensureAnimationInfo().mPostOnViewCreatedAlpha = f;
+    }
+
+    public void setReenterTransition(@Nullable Object obj) {
+        ensureAnimationInfo().mReenterTransition = obj;
+    }
+
+    @Deprecated
+    public void setRetainInstance(boolean z) {
+        FragmentStrictMode.onSetRetainInstanceUsage(this);
+        this.mRetainInstance = z;
+        FragmentManager fragmentManager = this.mFragmentManager;
+        if (fragmentManager != null) {
+            if (z) {
+                fragmentManager.addRetainedFragment(this);
+                return;
+            } else {
+                fragmentManager.removeRetainedFragment(this);
+                return;
+            }
+        }
+        this.mRetainInstanceChangedWhileDetached = true;
+    }
+
+    public void setReturnTransition(@Nullable Object obj) {
+        ensureAnimationInfo().mReturnTransition = obj;
+    }
+
+    public void setSharedElementEnterTransition(@Nullable Object obj) {
+        ensureAnimationInfo().mSharedElementEnterTransition = obj;
+    }
+
+    public void setSharedElementNames(@Nullable ArrayList<String> arrayList, @Nullable ArrayList<String> arrayList2) {
+        ensureAnimationInfo();
+        AnimationInfo animationInfo = this.mAnimationInfo;
+        animationInfo.mSharedElementSourceNames = arrayList;
+        animationInfo.mSharedElementTargetNames = arrayList2;
+    }
+
+    public void setSharedElementReturnTransition(@Nullable Object obj) {
+        ensureAnimationInfo().mSharedElementReturnTransition = obj;
+    }
+
+    @Deprecated
+    public void setTargetFragment(@Nullable Fragment fragment, int i) {
+        FragmentManager fragmentManager;
+        if (fragment != null) {
+            FragmentStrictMode.onSetTargetFragmentUsage(this, fragment, i);
+        }
+        FragmentManager fragmentManager2 = this.mFragmentManager;
+        if (fragment != null) {
+            fragmentManager = fragment.mFragmentManager;
+        } else {
+            fragmentManager = null;
+        }
+        if (fragmentManager2 != null && fragmentManager != null && fragmentManager2 != fragmentManager) {
+            throw new IllegalArgumentException("Fragment " + fragment + " must share the same FragmentManager to be set as a target fragment");
+        }
+        for (Fragment fragment2 = fragment; fragment2 != null; fragment2 = fragment2.getTargetFragment(false)) {
+            if (fragment2.equals(this)) {
+                throw new IllegalArgumentException("Setting " + fragment + " as the target of " + this + " would create a target cycle");
+            }
+        }
+        if (fragment == null) {
+            this.mTargetWho = null;
+            this.mTarget = null;
+        } else if (this.mFragmentManager != null && fragment.mFragmentManager != null) {
+            this.mTargetWho = fragment.mWho;
+            this.mTarget = null;
+        } else {
+            this.mTargetWho = null;
+            this.mTarget = fragment;
+        }
+        this.mTargetRequestCode = i;
+    }
+
+    @Deprecated
+    public void setUserVisibleHint(boolean z) {
+        boolean z2;
+        FragmentStrictMode.onSetUserVisibleHint(this, z);
+        if (!this.mUserVisibleHint && z && this.mState < 5 && this.mFragmentManager != null && isAdded() && this.mIsCreated) {
+            FragmentManager fragmentManager = this.mFragmentManager;
+            fragmentManager.performPendingDeferredStart(fragmentManager.createOrGetFragmentStateManager(this));
+        }
+        this.mUserVisibleHint = z;
+        if (this.mState < 5 && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.mDeferStart = z2;
+        if (this.mSavedFragmentState != null) {
+            this.mSavedUserVisibleHint = Boolean.valueOf(z);
+        }
+    }
+
+    public boolean shouldShowRequestPermissionRationale(@NonNull String str) {
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        if (fragmentHostCallback != null) {
+            return fragmentHostCallback.onShouldShowRequestPermissionRationale(str);
+        }
+        return false;
+    }
+
+    public void startActivity(@SuppressLint({"UnknownNullness"}) Intent intent) {
+        startActivity(intent, null);
+    }
+
+    @Deprecated
+    public void startActivityForResult(@SuppressLint({"UnknownNullness"}) Intent intent, int i) {
+        startActivityForResult(intent, i, null);
+    }
+
+    @Deprecated
+    public void startIntentSenderForResult(@SuppressLint({"UnknownNullness"}) IntentSender intentSender, int i, @Nullable Intent intent, int i2, int i3, int i4, @Nullable Bundle bundle) throws IntentSender.SendIntentException {
+        if (this.mHost != null) {
+            if (FragmentManager.isLoggingEnabled(2)) {
+                Log.v(FragmentManager.TAG, "Fragment " + this + " received the following in startIntentSenderForResult() requestCode: " + i + " IntentSender: " + intentSender + " fillInIntent: " + intent + " options: " + bundle);
+            }
+            getParentFragmentManager().launchStartIntentSenderForResult(this, intentSender, i, intent, i2, i3, i4, bundle);
+            return;
+        }
+        throw new IllegalStateException("Fragment " + this + " not attached to Activity");
+    }
+
+    public void startPostponedEnterTransition() {
+        if (this.mAnimationInfo != null && ensureAnimationInfo().mEnterTransitionPostponed) {
+            if (this.mHost == null) {
+                ensureAnimationInfo().mEnterTransitionPostponed = false;
+            } else if (Looper.myLooper() != this.mHost.getHandler().getLooper()) {
+                this.mHost.getHandler().postAtFrontOfQueue(new Runnable() { // from class: androidx.fragment.app.Fragment.3
+                    @Override // java.lang.Runnable
+                    public void run() {
+                        Fragment.this.callStartTransitionListener(false);
+                    }
+                });
+            } else {
+                callStartTransitionListener(true);
+            }
+        }
+    }
+
+    @NonNull
+    public String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append(getClass().getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append("}");
+        sb.append(" (");
+        sb.append(this.mWho);
+        if (this.mFragmentId != 0) {
+            sb.append(" id=0x");
+            sb.append(Integer.toHexString(this.mFragmentId));
+        }
+        if (this.mTag != null) {
+            sb.append(" tag=");
+            sb.append(this.mTag);
+        }
+        sb.append(")");
+        return sb.toString();
+    }
+
+    public void unregisterForContextMenu(@NonNull View view) {
+        view.setOnCreateContextMenuListener(null);
+    }
+
+    @SuppressLint({"BanParcelableUsage, ParcelClassLoader"})
+    /* loaded from: classes.dex */
+    public static class SavedState implements Parcelable {
+        @NonNull
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.fragment.app.Fragment.SavedState.1
+            @Override // android.os.Parcelable.Creator
+            public SavedState[] newArray(int i) {
+                return new SavedState[i];
+            }
+
+            @Override // android.os.Parcelable.Creator
+            public SavedState createFromParcel(Parcel parcel) {
+                return new SavedState(parcel, null);
+            }
+
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // android.os.Parcelable.ClassLoaderCreator
+            public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
+                return new SavedState(parcel, classLoader);
+            }
+        };
+        final Bundle mState;
+
+        public SavedState(Bundle bundle) {
+            this.mState = bundle;
+        }
+
+        @Override // android.os.Parcelable
+        public int describeContents() {
+            return 0;
+        }
+
+        @Override // android.os.Parcelable
+        public void writeToParcel(@NonNull Parcel parcel, int i) {
+            parcel.writeBundle(this.mState);
+        }
+
+        public SavedState(@NonNull Parcel parcel, @Nullable ClassLoader classLoader) {
+            Bundle readBundle = parcel.readBundle();
+            this.mState = readBundle;
+            if (classLoader == null || readBundle == null) {
+                return;
+            }
+            readBundle.setClassLoader(classLoader);
+        }
+    }
+
+    @Nullable
+    private Fragment getTargetFragment(boolean z) {
+        String str;
+        if (z) {
+            FragmentStrictMode.onGetTargetFragmentUsage(this);
+        }
+        Fragment fragment = this.mTarget;
+        if (fragment != null) {
+            return fragment;
+        }
+        FragmentManager fragmentManager = this.mFragmentManager;
+        if (fragmentManager == null || (str = this.mTargetWho) == null) {
+            return null;
+        }
+        return fragmentManager.findActiveFragment(str);
+    }
+
+    @NonNull
+    @Deprecated
+    public static Fragment instantiate(@NonNull Context context, @NonNull String str, @Nullable Bundle bundle) {
+        try {
+            Fragment newInstance = FragmentFactory.loadFragmentClass(context.getClassLoader(), str).getConstructor(null).newInstance(null);
+            if (bundle != null) {
+                bundle.setClassLoader(newInstance.getClass().getClassLoader());
+                newInstance.setArguments(bundle);
+            }
+            return newInstance;
+        } catch (IllegalAccessException e) {
+            throw new InstantiationException("Unable to instantiate fragment " + str + ": make sure class name exists, is public, and has an empty constructor that is public", e);
+        } catch (java.lang.InstantiationException e2) {
+            throw new InstantiationException("Unable to instantiate fragment " + str + ": make sure class name exists, is public, and has an empty constructor that is public", e2);
+        } catch (NoSuchMethodException e3) {
+            throw new InstantiationException("Unable to instantiate fragment " + str + ": could not find Fragment constructor", e3);
+        } catch (InvocationTargetException e4) {
+            throw new InstantiationException("Unable to instantiate fragment " + str + ": calling Fragment constructor caused an exception", e4);
+        }
+    }
+
+    @NonNull
+    public final String getString(@StringRes int i, @Nullable Object... objArr) {
+        return getResources().getString(i, objArr);
+    }
+
+    public final void postponeEnterTransition(long j, @NonNull TimeUnit timeUnit) {
+        ensureAnimationInfo().mEnterTransitionPostponed = true;
+        Handler handler = this.mPostponedHandler;
+        if (handler != null) {
+            handler.removeCallbacks(this.mPostponedDurationRunnable);
+        }
+        FragmentManager fragmentManager = this.mFragmentManager;
+        if (fragmentManager != null) {
+            this.mPostponedHandler = fragmentManager.getHost().getHandler();
+        } else {
+            this.mPostponedHandler = new Handler(Looper.getMainLooper());
+        }
+        this.mPostponedHandler.removeCallbacks(this.mPostponedDurationRunnable);
+        this.mPostponedHandler.postDelayed(this.mPostponedDurationRunnable, timeUnit.toMillis(j));
+    }
+
+    @NonNull
+    @MainThread
+    public final <I, O> t6 registerForActivityResult(@NonNull p6 p6Var, @NonNull final ActivityResultRegistry activityResultRegistry, @NonNull n6 n6Var) {
+        return prepareCallInternal(p6Var, new tv2() { // from class: androidx.fragment.app.Fragment.8
+            @Override // o.tv2
+            public ActivityResultRegistry apply(Void r1) {
+                return activityResultRegistry;
+            }
+        }, n6Var);
+    }
+
+    public void startActivity(@SuppressLint({"UnknownNullness"}) Intent intent, @Nullable Bundle bundle) {
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        if (fragmentHostCallback != null) {
+            fragmentHostCallback.onStartActivityFromFragment(this, intent, -1, bundle);
+            return;
+        }
+        throw new IllegalStateException("Fragment " + this + " not attached to Activity");
+    }
+
+    @Deprecated
+    public void startActivityForResult(@SuppressLint({"UnknownNullness"}) Intent intent, int i, @Nullable Bundle bundle) {
+        if (this.mHost != null) {
+            getParentFragmentManager().launchStartActivityForResult(this, intent, i, bundle);
+            return;
+        }
+        throw new IllegalStateException("Fragment " + this + " not attached to Activity");
+    }
+
+    @NonNull
+    @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
+    @Deprecated
+    public LayoutInflater getLayoutInflater(@Nullable Bundle bundle) {
+        FragmentHostCallback<?> fragmentHostCallback = this.mHost;
+        if (fragmentHostCallback != null) {
+            LayoutInflater onGetLayoutInflater = fragmentHostCallback.onGetLayoutInflater();
+            a14.a(onGetLayoutInflater, this.mChildFragmentManager.getLayoutInflaterFactory());
+            return onGetLayoutInflater;
+        }
+        throw new IllegalStateException("onGetLayoutInflater() cannot be executed until the Fragment is attached to the FragmentManager.");
+    }
+
+    @CallSuper
+    @MainThread
+    @Deprecated
+    public void onAttach(@NonNull Activity activity) {
+        this.mCalled = true;
+    }
+
+    @CallSuper
+    @UiThread
+    @Deprecated
+    public void onInflate(@NonNull Activity activity, @NonNull AttributeSet attributeSet, @Nullable Bundle bundle) {
+        this.mCalled = true;
+    }
+
+    private void restoreViewState() {
+        if (FragmentManager.isLoggingEnabled(3)) {
+            Log.d(FragmentManager.TAG, "moveto RESTORE_VIEW_STATE: " + this);
+        }
+        if (this.mView != null) {
+            restoreViewState(this.mSavedFragmentState);
+        }
+        this.mSavedFragmentState = null;
+    }
+
+    @ContentView
+    public Fragment(@LayoutRes int i) {
+        this();
+        this.mContentLayoutId = i;
+    }
+}

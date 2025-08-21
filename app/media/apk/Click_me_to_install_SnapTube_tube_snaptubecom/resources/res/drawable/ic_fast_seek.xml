@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="10dp" android:width="7dp" android:viewportWidth="11" android:viewportHeight="16">
+    <path android:fillColor="@color/fast_seek_animation_color" android:pathData="M0,15.5L10.625,8L0,0.5V15.5Z"/>
+</vector>

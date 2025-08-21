@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:orientation="horizontal" android:id="@+id/load_failed_view" android:background="@color/background_block_normal_color" android:paddingTop="16dp" android:paddingBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/refresh_btn" android:padding="4.5dp" android:layout_width="24dp" android:layout_height="24dp" android:scaleType="centerCrop" app:srcCompat="@drawable/ic_failed_reload"/>
+    <TextView android:textSize="12sp" android:textColor="@color/v5_text_secondary_color" android:gravity="center" android:id="@+id/tv_error_tip" android:layout_width="wrap_content" android:layout_height="32dp" android:text="@string/video_description_load_fail"/>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar android:gravity="center_vertical" android:id="@+id/safe_box_tool_bar" android:background="@color/gray00_opacity100" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:navigationIcon="@drawable/ic_left_white" app:title="@string/forget_password" app:titleTextColor="#ffffffff"/>
+    <FrameLayout android:id="@+id/webview_container" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/safe_box_tool_bar"/>
+    <ProgressBar android:id="@+id/progress" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="3dp" android:layout_below="@+id/safe_box_tool_bar" style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+    <include android:id="@+id/list_no_network_tips_view" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/no_network_tips_view"/>
+</RelativeLayout>

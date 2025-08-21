@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/v5_background_secondary_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler" android:paddingTop="4dp" android:paddingBottom="4dp" android:scrollbars="none" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never"/>
+    <ViewStub android:id="@+id/empty_stubview" android:layout="@layout/no_data_tips_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.snaptube.premium.sites.BookmarkView xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:background="@drawable/bg_bookmark_item" android:layout_width="match_parent" android:layout_height="64dp">
+    <ImageView android:id="@+id/bookmark_icon" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginLeft="@dimen/activity_horizontal_margin" android:scaleType="centerCrop" android:layout_alignParentLeft="true" android:layout_centerVertical="true" android:layout_marginStart="@dimen/activity_horizontal_margin" android:layout_alignParentStart="true"/>
+    <FrameLayout android:id="@+id/add_parent" android:paddingLeft="16dp" android:paddingRight="@dimen/activity_margin_end_icon_18dp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_alignParentRight="true" android:paddingStart="16dp" android:paddingEnd="@dimen/activity_margin_end_icon_18dp" android:layout_alignParentEnd="true">
+        <ImageView android:layout_gravity="center_vertical" android:id="@+id/action_add_to_homepage" android:layout_width="32dp" android:layout_height="32dp" android:scaleType="center"/>
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/ll_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_toLeftOf="@+id/add_parent" android:layout_toRightOf="@+id/bookmark_icon" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toStartOf="@+id/add_parent" android:layout_toEndOf="@+id/bookmark_icon">
+        <TextView android:textSize="14sp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:id="@+id/bookmark_title" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLines="1" android:scrollHorizontally="true"/>
+        <TextView android:textSize="12sp" android:id="@+id/tv_sub_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" style="@style/subtitle"/>
+    </LinearLayout>
+</com.snaptube.premium.sites.BookmarkView>

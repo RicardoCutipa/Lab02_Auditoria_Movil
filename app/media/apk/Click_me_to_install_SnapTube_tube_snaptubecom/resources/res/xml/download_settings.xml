@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.dywx.dyframework.view.preference.DyPreference android:layout="@layout/preference_settings_secondary" android:title="@string/setting_apk_location" android:key="setting_download_path"/>
+    <com.dywx.dyframework.view.preference.DyPreference android:layout="@layout/preference_settings_secondary" android:title="@string/setting_download_task" android:key="setting_max_download_task"/>
+    <com.dywx.dyframework.view.preference.DyPreference android:layout="@layout/preference_settings_secondary" android:title="@string/speed_limit" android:key="setting_speed_limit" android:summary="@string/unlimited"/>
+    <com.snaptube.premium.views.SettingSwitchPreference android:layout="@layout/preference_settings_switch" android:title="@string/setting_download_data" android:key="setting_enable_download_via_mobile_data" android:summary="@string/setting_download_data_desc" android:defaultValue="true"/>
+</PreferenceScreen>

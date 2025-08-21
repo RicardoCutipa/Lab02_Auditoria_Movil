@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.wandoujia.base.view.CommonErrorView xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:tag="@string/tag_no_net_tips_view" android:background="@color/background_primary_color" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <include layout="@layout/no_net_comm_view"/>
+</com.wandoujia.base.view.CommonErrorView>

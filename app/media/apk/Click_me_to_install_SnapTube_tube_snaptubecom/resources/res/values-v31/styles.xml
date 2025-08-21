@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="P4.Theme.Splash.Explore.SplashScreen" parent="@style/Theme.SplashScreen">
+        <item name="android:textColor">@color/content_main</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/splash_color</item>
+        <item name="?0x101062f">@drawable/splash_snaptube</item>
+        <item name="postSplashScreenTheme">@style/P4.Theme.Splash.Explore</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="windowSplashScreenBackground">@color/splash_color</item>
+    </style>
+    <style name="Theme.SplashScreen" parent="@style/Base.Theme.SplashScreen.DayNight">
+        <item name="?0x101062c">?attr/windowSplashScreenBackground</item>
+        <item name="?0x101062d">?attr/windowSplashScreenAnimatedIcon</item>
+        <item name="?0x101062e">?attr/windowSplashScreenAnimationDuration</item>
+    </style>
+    <style name="Theme.SplashScreen.IconBackground" parent="@style/Theme.SplashScreen">
+        <item name="?0x1010630">?attr/windowSplashScreenIconBackgroundColor</item>
+    </style>
+</resources>

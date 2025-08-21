@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.snaptube.mixed_list.player.mediacontrol.MediaControlSmallScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/media_control_smallscreen" android:layout_width="match_parent" android:layout_height="match_parent" android:layoutDirection="ltr">
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/controller_top_container" android:background="@drawable/bg_black_shadow_top_down" android:layout_width="match_parent" android:layout_height="42dp">
+        <ImageView android:id="@+id/back_btn" android:background="?attr/selectableItemBackground" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="48dp" android:layout_height="match_parent" app:srcCompat="@drawable/ic_arrow_down"/>
+        <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/wrapper_quality" android:background="?attr/selectableItemBackground" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@+id/tv_quality" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <ImageView android:id="@+id/iv_quality_arrow" android:padding="4dp" android:visibility="gone" android:layout_width="24dp" android:layout_height="24dp" app:srcCompat="@drawable/ic_arrow_down"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_more" android:background="?attr/selectableItemBackground" android:paddingLeft="12dp" android:paddingTop="9dp" android:paddingRight="12dp" android:paddingBottom="9dp" android:layout_width="48dp" android:layout_height="match_parent" app:srcCompat="@drawable/ic_more_vertical"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <ImageView android:id="@+id/iv_play_previous" android:background="?attr/selectableItemBackground" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginRight="12dp" android:minWidth="24dp" android:minHeight="24dp" android:layout_marginEnd="12dp" app:srcCompat="@drawable/btn_video_play_previous"/>
+        <ImageView android:id="@+id/play_controller" android:background="?attr/selectableItemBackground" android:layout_width="60dp" android:layout_height="60dp" android:minWidth="24dp" android:minHeight="24dp" app:srcCompat="@drawable/btn_video_play"/>
+        <ImageView android:id="@+id/iv_play_next" android:background="?attr/selectableItemBackground" android:layout_width="60dp" android:layout_height="60dp" android:layout_marginLeft="12dp" android:minWidth="24dp" android:minHeight="24dp" android:layout_marginStart="12dp" app:srcCompat="@drawable/btn_video_play_next"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:id="@+id/bottom_container" android:background="@color/player_controller_background" android:paddingLeft="5dp" android:paddingRight="5dp" android:layout_width="match_parent" android:layout_height="@dimen/controller_bottom_bar_height" android:layout_alignParentBottom="true">
+        <TextView android:textSize="13dp" android:textColor="@color/text_primary_overlay_color" android:gravity="center" android:id="@+id/curTime" android:layout_width="60dp" android:layout_height="match_parent"/>
+        <SeekBar android:id="@+id/play_process" android:paddingLeft="6dp" android:paddingRight="6dp" android:layout_width="0dp" android:layout_height="32dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:progressDrawable="@drawable/exo_player_progress_drawable" android:thumb="@drawable/exo_player_progress_bar_thumb" android:layout_weight="1" android:paddingStart="6dp" android:paddingEnd="6dp"/>
+        <TextView android:textSize="13dp" android:textColor="@color/text_primary_overlay_color" android:gravity="center" android:id="@+id/totalTime" android:layout_width="60dp" android:layout_height="32dp"/>
+        <ImageView android:id="@+id/video_source" android:layout_width="32dp" android:layout_height="32dp" android:scaleType="centerInside"/>
+        <ImageView android:id="@+id/fullscreen" android:background="?attr/selectableItemBackground" android:paddingLeft="5dp" android:paddingRight="5dp" android:layout_width="32dp" android:layout_height="32dp" app:srcCompat="@drawable/ic_fullscreen"/>
+    </LinearLayout>
+</com.snaptube.mixed_list.player.mediacontrol.MediaControlSmallScreen>

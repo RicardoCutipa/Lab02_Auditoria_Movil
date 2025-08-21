@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 kép</item>
+        <item quantity="other">%d kép</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 videó</item>
+        <item quantity="other">%d videó</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">1 feladat letöltése...</item>
+        <item quantity="other">%d feladat letöltése...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d új értesítés</item>
+        <item quantity="other">%d új értesítés</item>
+    </plurals>
+</resources>

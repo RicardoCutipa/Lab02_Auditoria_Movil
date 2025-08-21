@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/content_layout" android:background="@drawable/shape_corner_8dp_tr_tl_bg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp">
+    <View android:layout_gravity="center" android:id="@+id/top_drag_bar" android:background="@drawable/bg_dialog_popup_drag_bar" android:layout_width="48dp" android:layout_height="4dp" android:layout_marginTop="10dp"/>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginTop="16dp" android:layout_marginRight="16dp" android:layout_marginBottom="12dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp">
+        <androidx.cardview.widget.CardView android:id="@+id/icon_layout" android:layout_alignParentTop="true" android:layout_alignParentStart="true" app:cardBackgroundColor="@android:color/transparent" style="@style/CardCover.Small">
+            <com.snaptube.premium.files.view.DownloadThumbView android:id="@+id/thumb" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop"/>
+        </androidx.cardview.widget.CardView>
+        <androidx.appcompat.widget.AppCompatImageView android:id="@+id/iv_edit_info" android:layout_width="32dp" android:layout_height="20dp" android:src="@drawable/ic_edit" android:layout_alignBottom="@+id/icon_layout" android:paddingStart="12dp" android:layout_alignParentEnd="true" app:tint="@color/content_soft"/>
+        <RelativeLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16dp" android:layout_toEndOf="@+id/icon_layout">
+            <TextView android:textSize="14sp" android:ellipsize="end" android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:singleLine="false" style="@style/card_title_mini"/>
+            <TextView android:ellipsize="end" android:gravity="center_vertical" android:id="@+id/from" android:background="?attr/selectableItemBackground" android:paddingRight="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:singleLine="true" android:layout_below="@+id/title" android:paddingEnd="16dp" style="@style/card_sub_title"/>
+        </RelativeLayout>
+    </RelativeLayout>
+    <View android:id="@+id/divider" android:background="@color/gray_weak" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="4dp"/>
+</LinearLayout>

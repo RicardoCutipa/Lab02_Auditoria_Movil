@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/ll_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/view_fake_status_bar" android:background="@color/bg_dark" android:layout_width="match_parent" android:layout_height="0dp"/>
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:orientation="vertical" android:id="@+id/layout" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.appbar.AppBarLayout android:id="@+id/top_container" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0dp" app:layout_behavior="android.support.design.widget.FixAppBarBehavior">
+            <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:id="@+id/fakeContainer" android:background="@android:color/black" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_scrollFlags="snap"/>
+        </com.google.android.material.appbar.AppBarLayout>
+        <com.snaptube.premium.views.playback.NestRecyclerViewFrameLayout android:orientation="vertical" android:id="@+id/animate_wrapper" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="com.snaptube.premium.behavior.ControllableLayoutScrollingBehavior">
+            <FrameLayout android:id="@+id/listView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            <FrameLayout android:id="@+id/playlist" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </com.snaptube.premium.views.playback.NestRecyclerViewFrameLayout>
+        <include android:id="@+id/playerContainer" layout="@layout/youtuber_player_component"/>
+        <com.snaptube.mixed_list.view.FABBatchDownload android:id="@+id/fab_batch_download" android:visibility="gone" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" style="@style/batch_download_btn"/>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

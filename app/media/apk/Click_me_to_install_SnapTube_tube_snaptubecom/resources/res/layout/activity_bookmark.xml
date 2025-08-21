@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:background="@color/background_primary_color" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?attr/actionBarSize" android:layout_alignParentTop="true" app:titleTextAppearance="@style/TitleTextView" app:titleTextColor="@color/text_primary_color"/>
+    <View android:id="@+id/divider_line" android:background="@color/v5_divider_color" android:layout_width="match_parent" android:layout_height="1dp" android:layout_below="@+id/toolbar"/>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/prompt_no_bookmark" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/ic_bookmark_empty"/>
+        <TextView android:textSize="14sp" android:textColor="@color/text_secondary_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/prompt_no_bookmark"/>
+    </LinearLayout>
+    <ListView android:id="@+id/list" android:paddingTop="@dimen/list_top_padding" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@android:color/transparent" android:dividerHeight="0dp" android:layout_below="@+id/divider_line"/>
+</RelativeLayout>

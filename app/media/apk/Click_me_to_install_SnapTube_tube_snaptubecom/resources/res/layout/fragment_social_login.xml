@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/fl_top" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+        <View android:layout_gravity="center" android:id="@+id/top_drag_bar" android:background="@drawable/bg_dialog_popup_drag_bar" android:layout_width="48dp" android:layout_height="4dp" android:layout_marginTop="6dp"/>
+        <TextView android:textColor="@color/positive_text" android:ellipsize="end" android:gravity="start|center_vertical" android:id="@+id/tv_tips" android:background="@drawable/shape_corner_12dp_top_positive_bg" android:paddingLeft="25dp" android:paddingRight="25dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" android:text="@string/login_in_to_download" android:maxLines="1" app:layout_constraintBottom_toTopOf="@+id/webview_container" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/body_regular"/>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/webview_container" android:paddingTop="6dp" android:layout_width="match_parent" android:layout_height="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@+id/fl_top">
+        <com.snaptube.premium.web.RoundCornerWebView android:id="@+id/round_web_view" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <com.snaptube.plugin.extension.ins.view.ChooseFormatLoadingView android:id="@+id/lv_loading" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

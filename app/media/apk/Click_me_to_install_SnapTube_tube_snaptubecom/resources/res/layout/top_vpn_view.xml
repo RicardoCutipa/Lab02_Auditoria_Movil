@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/rl_vpn_container" android:background="@color/background_block_normal_color" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="5dp" android:layout_marginTop="10dp" android:layout_marginBottom="4dp" android:layout_marginStart="16dp">
+        <ImageView android:id="@+id/iv_vpn_icon" android:layout_width="36dp" android:layout_height="36dp" android:layout_margin="11dp"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="14sp" android:textColor="@color/v5_text_primary_color" android:ellipsize="end" android:id="@+id/tv_vpn_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vpn_browse_adult_tittle" android:maxLines="1"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:id="@+id/ad_text_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="centerInside" android:adjustViewBounds="true" app:srcCompat="@drawable/ad_tag_svg_dark"/>
+                <TextView android:textSize="12sp" android:textColor="@color/v5_text_secondary_color" android:ellipsize="end" android:id="@+id/tv_vpn_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vpn_browse_adult_hint" android:maxLines="1"/>
+            </LinearLayout>
+        </LinearLayout>
+        <com.snaptube.premium.base.ui.DrawableCompatTextView android:textStyle="bold" android:textColor="@color/v5_text_primary_color" android:gravity="center" android:id="@+id/tv_speed_up" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_margin="17dp" android:text="@string/vpn_speedup_button" app:backgroundCompat="@drawable/shape_vpn_background"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/iv_remove_ad" android:layout_width="26dp" android:layout_height="26dp" android:scaleType="centerInside" android:adjustViewBounds="true" android:layout_alignParentRight="true" android:layout_alignParentEnd="true" app:srcCompat="@drawable/ad_close_btn_svg_light"/>
+</RelativeLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:key="content_settings_screen">
+    <com.dywx.dyframework.view.preference.DyPreference android:layout="@layout/preference_settings_secondary" android:title="@string/language_of_snaptube" android:key="setting_language_of_snaptube" android:summary="@string/current_value"/>
+    <com.dywx.dyframework.view.preference.DyPreference android:layout="@layout/preference_settings_secondary" android:title="@string/region" android:key="setting_content_location" android:summary="@string/content_location_description"/>
+</androidx.preference.PreferenceScreen>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <Button android:id="@+id/backBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="返回" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:onClick="onClick"/>
+    <ScrollView android:id="@+id/displayLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_above="@+id/controlLayout" android:layout_below="@+id/backBtn">
+        <TextView android:id="@+id/textView" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </ScrollView>
+    <LinearLayout android:orientation="vertical" android:id="@+id/controlLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="120dp" android:layout_alignParentBottom="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/rollbackBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="触发回滚（会杀死当前进程）" android:onClick="onClick"/>
+            <Button android:id="@+id/checkUpdateBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="检查更新" android:onClick="onClick"/>
+            <Button android:id="@+id/showFileInfoBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="显示文件信息" android:onClick="onClick"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/checkUpdateInPlugin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="检查更新（增量）" android:onClick="onClick"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

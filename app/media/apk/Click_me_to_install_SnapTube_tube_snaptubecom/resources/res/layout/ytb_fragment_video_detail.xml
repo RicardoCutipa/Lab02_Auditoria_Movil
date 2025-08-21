@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.snaptube.premium.base.ui.StSwipeRefreshLayout android:id="@+id/swipe_refresh_layout" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_behavior=".behavior.ExternalScrollingBehavior">
+            <androidx.recyclerview.widget.RecyclerView android:id="@android:id/list" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </com.snaptube.premium.base.ui.StSwipeRefreshLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    <ViewStub android:id="@+id/list_no_network_tips_view" android:inflatedId="@+id/list_no_network_tips_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="112dp"/>
+    <ViewStub android:id="@+id/no_data_tips_view" android:inflatedId="@+id/no_data_tips_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="68dp"/>
+    <ViewStub android:id="@+id/extract_error_hint_sign_in" android:inflatedId="@+id/extract_error_hint_sign_in" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="68dp"/>
+    <View android:layout_gravity="bottom|center_horizontal" android:id="@+id/guide_comment_anchor_view" android:background="@android:color/transparent" android:visibility="invisible" android:layout_width="1dp" android:layout_height="1dp" android:layout_marginBottom="16dp"/>
+    <FrameLayout android:id="@+id/skeleton_view_place_holder" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="120dp"/>
+    <include android:layout_gravity="bottom" android:id="@+id/layout_bottom_input" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48dp" layout="@layout/dialog_ytb_replies_bottom"/>
+</FrameLayout>

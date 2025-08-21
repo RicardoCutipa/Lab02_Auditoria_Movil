@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_accent_second_color" android:id="@+id/action0_tv" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp"/>
+    <TextView android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_accent_second_color" android:id="@+id/action1_tv" android:paddingLeft="16dp" android:paddingRight="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+    <View android:id="@+id/divider" android:layout_marginTop="18dp" style="@style/Divider.Margin"/>
+</LinearLayout>

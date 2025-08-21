@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.phoenix.view.CommonViewPager android:id="@+id/common_view_pager" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@+id/view_divider" android:visibility="gone" style="@style/Divider"/>
+        <com.phoenix.extensions.PagerSlidingTabStrip android:id="@+id/main_tab_strip" android:background="@color/background_bottom_bar_color" android:layout_height="@dimen/navigation_bar_height" app:pstsTabBackground="@null" style="@style/TabStrip.HomeBottomTab"/>
+    </LinearLayout>
+</LinearLayout>

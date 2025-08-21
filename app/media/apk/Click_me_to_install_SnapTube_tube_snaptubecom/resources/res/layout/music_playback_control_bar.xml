@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="64dp">
+        <View android:id="@+id/bg_blur" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintTop_toTopOf="0"/>
+        <View android:id="@+id/blur_mask" android:background="@color/bg_opacity95" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintTop_toTopOf="0"/>
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/iv_cover" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/bg_files_default_music_cover" android:scaleType="centerCrop" android:layout_marginStart="16dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:shapeAppearance="@style/ShapeAppearanceRound4"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_control_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0">
+            <ImageView android:id="@+id/iv_play_pause" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_pause_filled" android:scaleType="centerInside" app:tint="@color/content_main"/>
+            <ImageView android:id="@+id/iv_next" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_playnext_filled" android:scaleType="centerInside" app:tint="@color/content_main"/>
+            <ImageView android:id="@+id/iv_close" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_close" android:scaleType="centerInside" app:tint="@color/content_weak"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/ll_tv_title_container" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toStartOf="@+id/ll_control_container" app:layout_constraintStart_toEndOf="@+id/iv_cover" app:layout_constraintTop_toTopOf="0">
+            <com.snaptube.premium.views.MarqueeTextView android:gravity="start|center_vertical" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" android:maxLines="1" app:textColor="@color/text_primary_color" app:textSize="14sp"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

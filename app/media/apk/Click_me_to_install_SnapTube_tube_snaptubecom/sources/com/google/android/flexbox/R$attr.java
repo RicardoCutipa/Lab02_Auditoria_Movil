@@ -1,0 +1,48 @@
+package com.google.android.flexbox;
+/* loaded from: classes2.dex */
+public final class R$attr {
+    public static final int alignContent = 2130968637;
+    public static final int alignItems = 2130968638;
+    public static final int alpha = 2130968643;
+    public static final int dividerDrawable = 2130969026;
+    public static final int dividerDrawableHorizontal = 2130969027;
+    public static final int dividerDrawableVertical = 2130969028;
+    public static final int fastScrollEnabled = 2130969125;
+    public static final int fastScrollHorizontalThumbDrawable = 2130969126;
+    public static final int fastScrollHorizontalTrackDrawable = 2130969127;
+    public static final int fastScrollVerticalThumbDrawable = 2130969138;
+    public static final int fastScrollVerticalTrackDrawable = 2130969139;
+    public static final int flexDirection = 2130969150;
+    public static final int flexWrap = 2130969151;
+    public static final int font = 2130969172;
+    public static final int fontProviderAuthority = 2130969174;
+    public static final int fontProviderCerts = 2130969175;
+    public static final int fontProviderFetchStrategy = 2130969176;
+    public static final int fontProviderFetchTimeout = 2130969177;
+    public static final int fontProviderPackage = 2130969178;
+    public static final int fontProviderQuery = 2130969179;
+    public static final int fontStyle = 2130969181;
+    public static final int fontVariationSettings = 2130969182;
+    public static final int fontWeight = 2130969183;
+    public static final int justifyContent = 2130969314;
+    public static final int layoutManager = 2130969332;
+    public static final int layout_alignSelf = 2130969333;
+    public static final int layout_flexBasisPercent = 2130969388;
+    public static final int layout_flexGrow = 2130969389;
+    public static final int layout_flexShrink = 2130969390;
+    public static final int layout_maxHeight = 2130969402;
+    public static final int layout_maxWidth = 2130969403;
+    public static final int layout_minHeight = 2130969404;
+    public static final int layout_minWidth = 2130969405;
+    public static final int layout_order = 2130969408;
+    public static final int layout_wrapBefore = 2130969414;
+    public static final int maxLine = 2130969507;
+    public static final int recyclerViewStyle = 2130969788;
+    public static final int reverseLayout = 2130969796;
+    public static final int showDivider = 2130969882;
+    public static final int showDividerHorizontal = 2130969883;
+    public static final int showDividerVertical = 2130969884;
+    public static final int spanCount = 2130969916;
+    public static final int stackFromEnd = 2130970001;
+    public static final int ttcIndex = 2130970255;
+}

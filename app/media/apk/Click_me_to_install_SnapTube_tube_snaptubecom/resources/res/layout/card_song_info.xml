@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:background="@color/background_block_normal_color" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout android:id="@+id/cover_layout" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/bg_layer" android:scaleType="centerCrop"/>
+        </com.snaptube.mixed_list.widget.FixedAspectRatioFrameLayout>
+        <TextView android:id="@+id/duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignRight="@+id/cover_layout" android:layout_alignBottom="@+id/cover_layout" android:layout_alignEnd="@+id/cover_layout" style="@style/card_video_duration"/>
+        <ImageView android:id="@+id/play_btn" android:background="@android:color/transparent" android:layout_width="60dp" android:layout_height="60dp" android:scaleType="centerCrop" android:layout_centerInParent="true" app:srcCompat="@drawable/btn_video_play"/>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:layout_marginTop="10dp" android:layout_marginBottom="14dp" android:layout_marginStart="10dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="16dp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1"/>
+            <TextView android:textSize="12dp" android:textColor="@color/text_secondary_color" android:ellipsize="end" android:id="@+id/sub_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1"/>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/download_image" android:background="@android:color/transparent" android:layout_marginLeft="@dimen/download_left_margin" android:layout_marginRight="15dp" android:scaleType="fitCenter" android:tint="@color/content_main" android:layout_marginStart="@dimen/download_left_margin" android:layout_marginEnd="15dp" app:srcCompat="@drawable/ic_download" style="@style/common_download_btn"/>
+    </LinearLayout>
+</LinearLayout>

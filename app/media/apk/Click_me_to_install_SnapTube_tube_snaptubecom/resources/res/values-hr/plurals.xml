@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="choose_picture">
+        <item quantity="one">1 slika</item>
+        <item quantity="other">%d slika</item>
+    </plurals>
+    <plurals name="choose_video">
+        <item quantity="one">1 videozapis</item>
+        <item quantity="other">%d videozapisa</item>
+    </plurals>
+    <plurals name="downloading_notification">
+        <item quantity="one">Preuzimanje 1 zadatka...</item>
+        <item quantity="other">Preuzimanje %d zadataka...</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nova obavijest</item>
+        <item quantity="few">%d nove obavijesti</item>
+        <item quantity="other">%d novih obavijesti</item>
+    </plurals>
+</resources>

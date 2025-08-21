@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/iv_item_app_info_icon" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/icon"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" android:layout_weight="1">
+            <TextView android:textSize="14sp" android:textColor="@color/text_primary_color" android:ellipsize="end" android:id="@+id/itv_item_app_info_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="cdcd" android:maxLines="1"/>
+            <TextView android:textSize="12sp" android:textColor="@color/text_secondary_color" android:ellipsize="end" android:id="@+id/tv_item_app_info_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="cdcd" android:maxLines="1"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/ll_item_app_info_check_container" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <TextView android:textSize="12sp" android:textColor="@color/text_secondary_color" android:id="@+id/tv_item_app_info_size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" android:text="37.1MB"/>
+            <ImageView android:id="@+id/iv_item_app_info_check" android:layout_width="wrap_content" android:layout_height="wrap_content" app:srcCompat="@drawable/ic_uncheck"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:layout_gravity="end|bottom" android:id="@+id/iv_item_app_info_expand_icon" android:layout_width="14dp" android:layout_height="14dp" app:srcCompat="@drawable/ic_app_list_bg"/>
+</FrameLayout>
